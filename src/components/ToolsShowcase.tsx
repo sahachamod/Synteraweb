@@ -6,70 +6,116 @@ import AnimateOnScroll from "./AnimateOnScroll";
 const tools = [
   {
     num: "01",
-    title: "Syntera Observe",
-    desc: "Real-time application monitoring and observability platform built for Syntera Frame applications.",
+    title: "Syntara Crypto",
+    desc: "Post-quantum and classical cryptography suite with 18 modes. NIST-standardized algorithms ready for production.",
     features: [
-      { label: "Auto-Instrumented Telemetry", text: "Zero-config tracing, metrics, and logging out of the box." },
-      { label: "Error Monitoring", text: "Catch and diagnose errors before your users notice them." },
-      { label: "Performance Insights", text: "Deep performance analytics with actionable recommendations." },
+      { label: "Post-Quantum KEM", text: "ML-KEM-1024, ML-KEM-768, ML-KEM-512 for quantum-resistant key encapsulation." },
+      { label: "Digital Signatures", text: "ML-DSA-87, SLH-DSA-SHAKE, Ed25519 for tamper-proof signing and verification." },
+      { label: "Hybrid & Advanced", text: "Combine PQ + classical (ML-KEM + X25519), AES-256-GCM, ChaCha20-Poly1305." },
     ],
-    mockup: "observe",
+    mockup: "crypto",
   },
   {
     num: "02",
-    title: "Syntera Devtools",
-    desc: "Interactive development companion with visual module inspection and real-time debugging.",
+    title: "Syntara ORM",
+    desc: "Multi-driver ORM with support for 100+ databases across 9 categories. Auto-generated connection strings and migrations.",
     features: [
-      { label: "Graph Explorer", text: "Visualize your application's dependency graph in real time." },
-      { label: "Code Playground", text: "Test endpoints and services interactively without leaving the IDE." },
-      { label: "CI/CD Integration", text: "Built-in hooks for seamless pipeline integration and testing." },
+      { label: "9 Database Categories", text: "Relational, NoSQL, Key-Value, Graph, Time-Series, Search, Cloud, Embedded, Legacy." },
+      { label: "Auto Configuration", text: "CLI generates connection strings, driver configs, ports, and .env settings automatically." },
+      { label: "Migrations & Seeders", text: "Schema migrations, rollbacks, database seeding, and query builder built in." },
     ],
-    mockup: "devtools",
+    mockup: "orm",
   },
   {
     num: "03",
-    title: "Syntera Deploy",
-    desc: "One-click deployment platform optimized for Syntera Frame applications. Ship with confidence.",
+    title: "Syntara Infra",
+    desc: "30+ infrastructure modes with auto-generated Docker, Terraform, Ansible, and Kubernetes configurations.",
     features: [
-      { label: "One-Click Deploy", text: "Push to production in seconds with zero-downtime deployments." },
-      { label: "Log Streaming", text: "Real-time log aggregation and intelligent search across instances." },
-      { label: "Auto Scaling", text: "Intelligent scaling policies that adapt to your traffic patterns." },
+      { label: "Full Automation", text: "Docker + Terraform + Ansible stacks, GitOps with ArgoCD, cloud-native Helm charts." },
+      { label: "Multi-Cloud", text: "AWS, Azure, GCP, DigitalOcean, OpenStack — with Terraform plans and Ansible playbooks." },
+      { label: "Container Orchestration", text: "Kubernetes, K3s, Docker Compose, Podman, Minikube — manifests auto-generated." },
     ],
-    mockup: "deploy",
+    mockup: "infra",
   },
 ];
 
-function ObserveMockup() {
-  const bars = [40, 65, 85, 55, 70, 45, 60, 90];
+function CryptoMockup() {
   return (
     <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-gray-100 bg-gray-50">
         <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
         <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
         <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
-        <span className="ml-2 text-xs text-gray-400">Syntera Observe</span>
+        <span className="ml-2 text-xs text-gray-400">syntara crypto audit</span>
+      </div>
+      <div className="p-5 space-y-3">
+        {[
+          { alg: "ML-KEM-1024", type: "KEM", level: "Level 5", active: true },
+          { alg: "ML-DSA-87", type: "Signature", level: "Level 5", active: true },
+          { alg: "AES-256-GCM", type: "Cipher", level: "256-bit", active: true },
+          { alg: "SLH-DSA-SHAKE", type: "Hash Sig", level: "Level 5", active: false },
+        ].map((c) => (
+          <div
+            key={c.alg}
+            className={`flex items-center justify-between px-3 py-2.5 rounded-md text-sm ${
+              c.active ? "bg-brand-light" : "bg-gray-50"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              {c.active ? (
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="8" fill="#ff6b35" />
+                  <path d="M5 8l2.5 2.5L11 6" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ) : (
+                <span className="w-3.5 h-3.5 rounded-full border-2 border-gray-300" />
+              )}
+              <span className="font-semibold text-navy">{c.alg}</span>
+            </div>
+            <div className="flex items-center gap-3 text-xs text-gray-400">
+              <span>{c.type}</span>
+              <span className="px-1.5 py-0.5 bg-white rounded border border-gray-200 font-mono">{c.level}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function OrmMockup() {
+  return (
+    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-gray-100 bg-gray-50">
+        <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
+        <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+        <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
+        <span className="ml-2 text-xs text-gray-400">syntara db status</span>
       </div>
       <div className="p-5">
-        <div className="flex items-end gap-1.5 h-28 mb-4">
-          {bars.map((h, i) => (
-            <div
-              key={i}
-              className={`flex-1 rounded-sm transition-all duration-500 ${
-                i === 2 ? "bg-brand" : "bg-brand/20 hover:bg-brand/40"
-              }`}
-              style={{ height: `${h}%` }}
-            />
-          ))}
-        </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-3 mb-4">
           {[
-            { val: "99.9%", lbl: "Uptime" },
-            { val: "12ms", lbl: "Avg Response" },
-            { val: "0", lbl: "Errors" },
+            { val: "100+", lbl: "Databases" },
+            { val: "9", lbl: "Categories" },
+            { val: "5", lbl: "Drivers" },
           ].map((s) => (
             <div key={s.lbl} className="text-center p-3 bg-gray-50 rounded-md">
               <span className="block text-lg font-bold text-brand">{s.val}</span>
               <span className="text-[10px] uppercase tracking-wider text-gray-400">{s.lbl}</span>
+            </div>
+          ))}
+        </div>
+        <div className="space-y-1.5">
+          {[
+            { db: "PostgreSQL", port: "5432", cat: "Relational" },
+            { db: "MongoDB", port: "27017", cat: "NoSQL" },
+            { db: "Redis", port: "6379", cat: "Key-Value" },
+            { db: "Neo4j", port: "7687", cat: "Graph" },
+            { db: "InfluxDB", port: "8086", cat: "Time-Series" },
+          ].map((d) => (
+            <div key={d.db} className="flex items-center justify-between px-3 py-1.5 text-xs rounded bg-gray-50">
+              <span className="font-semibold text-navy">{d.db}</span>
+              <span className="text-gray-400">:{d.port} &middot; {d.cat}</span>
             </div>
           ))}
         </div>
@@ -78,47 +124,12 @@ function ObserveMockup() {
   );
 }
 
-function DevtoolsMockup() {
-  return (
-    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-gray-100 bg-gray-50">
-        <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-        <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-        <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
-        <span className="ml-2 text-xs text-gray-400">Syntera Devtools</span>
-      </div>
-      <div className="p-5 relative h-52">
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 300 200">
-          <line x1="150" y1="100" x2="60" y2="40" stroke="#ff6b35" strokeWidth="1.2" opacity="0.25" />
-          <line x1="150" y1="100" x2="240" y2="40" stroke="#ff6b35" strokeWidth="1.2" opacity="0.25" />
-          <line x1="150" y1="100" x2="60" y2="160" stroke="#ff6b35" strokeWidth="1.2" opacity="0.25" />
-          <line x1="150" y1="100" x2="240" y2="160" stroke="#ff6b35" strokeWidth="1.2" opacity="0.25" />
-        </svg>
-        {[
-          { label: "App", cls: "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-brand text-brand" },
-          { label: "Auth", cls: "top-[8%] left-[10%]" },
-          { label: "Users", cls: "top-[8%] right-[10%]" },
-          { label: "DB", cls: "bottom-[8%] left-[10%]" },
-          { label: "Cache", cls: "bottom-[8%] right-[10%]" },
-        ].map((n) => (
-          <div
-            key={n.label}
-            className={`absolute px-3 py-1.5 bg-white border border-gray-200 rounded-md text-xs font-semibold z-10 shadow-sm ${n.cls}`}
-          >
-            {n.label}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function DeployMockup() {
+function InfraMockup() {
   const steps = [
-    { label: "Build", done: true },
-    { label: "Test", done: true },
-    { label: "Stage", done: true },
-    { label: "Deploy", done: false, active: true },
+    { label: "Docker Build", done: true },
+    { label: "Terraform Plan", done: true },
+    { label: "Ansible Provision", done: true },
+    { label: "K8s Deploy", done: false, active: true },
   ];
   return (
     <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
@@ -126,7 +137,7 @@ function DeployMockup() {
         <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
         <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
         <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
-        <span className="ml-2 text-xs text-gray-400">Syntera Deploy</span>
+        <span className="ml-2 text-xs text-gray-400">syntara deploy</span>
       </div>
       <div className="p-5 space-y-3">
         {steps.map((s) => (
@@ -165,9 +176,9 @@ function DeployMockup() {
 }
 
 const mockups: Record<string, React.FC> = {
-  observe: ObserveMockup,
-  devtools: DevtoolsMockup,
-  deploy: DeployMockup,
+  crypto: CryptoMockup,
+  orm: OrmMockup,
+  infra: InfraMockup,
 };
 
 export default function ToolsShowcase() {
@@ -177,13 +188,13 @@ export default function ToolsShowcase() {
         <AnimateOnScroll>
           <div className="mb-14 max-w-xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand mb-2.5">
-              Developer Tools
+              Framework Crates
             </p>
             <h2 className="text-[1.875rem] font-extrabold leading-tight tracking-tight text-navy mb-3">
-              Build, debug, monitor, and deploy with confidence
+              Secure, connect, and deploy with confidence
             </h2>
             <p className="text-base text-gray-500 leading-relaxed">
-              Everything you need across the full application lifecycle, from development to production.
+              Five purpose-built Rust crates covering the full application lifecycle — from cryptography to deployment.
             </p>
           </div>
         </AnimateOnScroll>
@@ -220,7 +231,7 @@ export default function ToolsShowcase() {
                       ))}
                     </ul>
                     <Link
-                      href="#"
+                      href="/docs"
                       className="inline-flex items-center px-5 py-2 text-[13px] font-semibold rounded-md border border-gray-300 text-navy hover:border-navy transition"
                     >
                       Learn more →

@@ -3,32 +3,51 @@ import Tabs from "@/components/docs/Tabs";
 import Link from "next/link";
 
 const commands = [
-  { cmd: "new <name>", desc: "Create a new Syntera Frame project", alias: "n" },
-  { cmd: "generate <schematic>", desc: "Generate a module, controller, service, etc.", alias: "g" },
-  { cmd: "build", desc: "Compile the application", alias: "b" },
-  { cmd: "start", desc: "Start the application", alias: "s" },
-  { cmd: "info", desc: "Display project information and dependencies", alias: "i" },
-  { cmd: "add <library>", desc: "Add a Syntera library to the project", alias: "-" },
-  { cmd: "update", desc: "Update Syntera packages to latest versions", alias: "u" },
-  { cmd: "lint", desc: "Run the linter on the project", alias: "l" },
-  { cmd: "test", desc: "Run unit tests", alias: "t" },
-  { cmd: "test:e2e", desc: "Run end-to-end tests", alias: "-" },
-  { cmd: "test:cov", desc: "Run tests with coverage report", alias: "-" },
+  { cmd: "new <name>", desc: "Create a new Syntara project (interactive setup)", alias: "-" },
+  { cmd: "generate <type> <name>", desc: "Generate components (22 types)", alias: "g" },
+  { cmd: "serve", desc: "Start development server with hot-reload", alias: "-" },
+  { cmd: "build", desc: "Compile optimized production binary", alias: "-" },
+  { cmd: "test", desc: "Run test suite", alias: "-" },
+  { cmd: "db <action>", desc: "Database management (migrate, seed, rollback, etc.)", alias: "-" },
+  { cmd: "routes", desc: "List all registered routes", alias: "-" },
+  { cmd: "crypto <action>", desc: "Cryptography utilities (hash, encrypt, keygen, etc.)", alias: "-" },
+  { cmd: "key <action>", desc: "Application key management (generate, rotate, JWT, etc.)", alias: "-" },
+  { cmd: "info", desc: "Display framework and system information", alias: "-" },
+  { cmd: "init", desc: "Initialize Syntara in an existing project", alias: "-" },
+  { cmd: "clean", desc: "Remove build artifacts and caches", alias: "-" },
+  { cmd: "update", desc: "Check for framework updates", alias: "-" },
+  { cmd: "lint", desc: "Lint project code", alias: "-" },
+  { cmd: "format", desc: "Format project code (rustfmt)", alias: "fmt" },
+  { cmd: "doctor", desc: "Diagnose common issues", alias: "-" },
+  { cmd: "env <action>", desc: "Environment variable management", alias: "-" },
+  { cmd: "deploy <action>", desc: "Deployment utilities (Docker, systemd, nginx, etc.)", alias: "-" },
+  { cmd: "plugin <action>", desc: "Manage plugins", alias: "-" },
+  { cmd: "infra <action>", desc: "Infrastructure management (Docker, Terraform, Ansible)", alias: "-" },
 ];
 
-const generateSchematics = [
-  { name: "module", alias: "mo", example: "syntera g mo users" },
-  { name: "controller", alias: "co", example: "syntera g co users" },
-  { name: "service", alias: "s", example: "syntera g s users" },
-  { name: "guard", alias: "gu", example: "syntera g gu auth" },
-  { name: "interceptor", alias: "itc", example: "syntera g itc logging" },
-  { name: "pipe", alias: "pi", example: "syntera g pi validation" },
-  { name: "filter", alias: "f", example: "syntera g f http-exception" },
-  { name: "gateway", alias: "ga", example: "syntera g ga events" },
-  { name: "middleware", alias: "mi", example: "syntera g mi logger" },
-  { name: "decorator", alias: "d", example: "syntera g d roles" },
-  { name: "resource", alias: "res", example: "syntera g res users" },
-  { name: "library", alias: "lib", example: "syntera g lib shared" },
+const generateTypes = [
+  { name: "controller", example: "syntara g controller users" },
+  { name: "model", example: "syntara g model user --migration" },
+  { name: "migration", example: "syntara g migration create_users" },
+  { name: "middleware", example: "syntara g middleware logger" },
+  { name: "service", example: "syntara g service users" },
+  { name: "guard", example: "syntara g guard auth" },
+  { name: "module", example: "syntara g module users" },
+  { name: "seed", example: "syntara g seed users" },
+  { name: "test", example: "syntara g test users" },
+  { name: "resource", example: "syntara g resource users --api" },
+  { name: "dto", example: "syntara g dto create-user" },
+  { name: "validator", example: "syntara g validator email" },
+  { name: "event", example: "syntara g event user-created" },
+  { name: "listener", example: "syntara g listener send-welcome --event user-created" },
+  { name: "job", example: "syntara g job send-email" },
+  { name: "mail", example: "syntara g mail welcome" },
+  { name: "channel", example: "syntara g channel notifications" },
+  { name: "navbar", example: "syntara g navbar" },
+  { name: "sidebar", example: "syntara g sidebar" },
+  { name: "header", example: "syntara g header" },
+  { name: "footer", example: "syntara g footer" },
+  { name: "signin", example: "syntara g signin (alias: login)" },
 ];
 
 export default function CLIPage() {
@@ -36,15 +55,13 @@ export default function CLIPage() {
     <div>
       <h1 className="text-3xl font-extrabold text-navy tracking-tight mb-3">CLI Reference</h1>
       <p className="text-lg text-gray-500 leading-relaxed mb-8">
-        The Syntera CLI is the command-line interface for creating, developing, and maintaining Syntera Frame applications.
+        The Syntara CLI provides 21 top-level commands for creating, developing, and managing Rust web applications.
       </p>
 
-      {/* Quick Reference */}
       <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="quick-reference">Quick Reference</h2>
-      <CodeBlock code="$ syntera --help" />
+      <CodeBlock code="$ syntara --help" />
 
-      {/* Commands Table */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="commands">All Commands</h2>
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="commands">All Commands (21)</h2>
       <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
         <table className="w-full text-sm">
           <thead>
@@ -57,7 +74,7 @@ export default function CLIPage() {
           <tbody>
             {commands.map((c) => (
               <tr key={c.cmd} className="border-b border-gray-100 last:border-0">
-                <td className="px-4 py-2.5 font-mono text-[13px] text-brand">{c.cmd}</td>
+                <td className="px-4 py-2.5 font-mono text-[13px] text-brand">syntara {c.cmd}</td>
                 <td className="px-4 py-2.5 font-mono text-[13px] text-gray-400">{c.alias}</td>
                 <td className="px-4 py-2.5 text-gray-500">{c.desc}</td>
               </tr>
@@ -66,33 +83,20 @@ export default function CLIPage() {
         </table>
       </div>
 
-      {/* syntera new */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="new">syntera new</h2>
+      {/* syntara new */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="new">syntara new</h2>
       <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
-        Scaffold a new project with optional flags:
+        Create a new project with interactive database, crypto, and infrastructure selection:
       </p>
       <Tabs
         tabs={[
           {
-            label: "Basic",
-            content: <CodeBlock code="$ syntera new my-app" />,
+            label: "Interactive",
+            content: <CodeBlock code={`$ syntara new my-app\n\n✨ Creating new Syntara project: my-app\n? Select database category: Relational (SQL)\n? Select database: PostgreSQL [Recommended]\n? Select cryptography: POST-QUANTUM > ML-KEM-1024 + ML-DSA-87\n? Select infrastructure: Full Stack\n\n✅ Project my-app created successfully!`} />,
           },
           {
-            label: "With Options",
-            content: (
-              <CodeBlock
-                code={`$ syntera new my-app \\
-  --package-manager pnpm \\
-  --language TypeScript \\
-  --strict \\
-  --skip-git \\
-  --skip-install`}
-              />
-            ),
-          },
-          {
-            label: "Monorepo",
-            content: <CodeBlock code={`$ syntera new my-workspace --monorepo\n$ cd my-workspace\n$ syntera generate app api-gateway\n$ syntera generate app user-service`} />,
+            label: "Defaults",
+            content: <CodeBlock code={`$ syntara new my-app --defaults\n\n✅ Created with defaults: PostgreSQL + ML-KEM-1024 + Full Stack`} />,
           },
         ]}
       />
@@ -100,83 +104,43 @@ export default function CLIPage() {
       <h3 className="text-base font-bold text-navy mt-6 mb-3">Options</h3>
       <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
         <table className="w-full text-sm">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="text-left px-4 py-3 font-semibold text-navy">Flag</th>
-              <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
-              <th className="text-left px-4 py-3 font-semibold text-navy">Default</th>
-            </tr>
-          </thead>
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Flag</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
           <tbody className="text-[13px]">
             {[
-              { flag: "--directory [dir]", desc: "Specify the destination directory", def: "project name" },
-              { flag: "--package-manager [pm]", desc: "npm, yarn, pnpm, or bun", def: "npm" },
-              { flag: "--language [lang]", desc: "TypeScript or JavaScript", def: "TypeScript" },
-              { flag: "--strict", desc: "Enable strict TypeScript mode", def: "false" },
-              { flag: "--skip-git", desc: "Skip git repository initialization", def: "false" },
-              { flag: "--skip-install", desc: "Skip package installation", def: "false" },
-              { flag: "--monorepo", desc: "Initialize as a monorepo workspace", def: "false" },
-              { flag: "--dry-run", desc: "Report what would be created without writing", def: "false" },
+              { flag: "--defaults", desc: "Skip prompts, use recommended defaults (PostgreSQL + ML-KEM-1024 + Full Stack)" },
             ].map((o) => (
               <tr key={o.flag} className="border-b border-gray-100 last:border-0">
                 <td className="px-4 py-2.5 font-mono text-brand">{o.flag}</td>
                 <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* syntara serve */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="serve">syntara serve</h2>
+      <CodeBlock code={`$ syntara serve\n\n[Syntara] Server running on http://127.0.0.1:3000\n[Syntara] Hot reload enabled ✓`} />
+      <h3 className="text-base font-bold text-navy mt-6 mb-3">Options</h3>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Flag</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Default</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { flag: "-p, --port <PORT>", def: "3000", desc: "Port to listen on" },
+              { flag: "--host <HOST>", def: "127.0.0.1", desc: "Host to bind to" },
+              { flag: "--reload", def: "true", desc: "Enable hot reload" },
+            ].map((o) => (
+              <tr key={o.flag} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">{o.flag}</td>
                 <td className="px-4 py-2.5 text-gray-400">{o.def}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* syntera generate */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="generate">syntera generate</h2>
-      <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
-        Generate application building blocks. This is the most commonly used command during development.
-      </p>
-      <CodeBlock code="$ syntera generate <schematic> <name> [options]" />
-
-      <h3 className="text-base font-bold text-navy mt-6 mb-3">Available Schematics</h3>
-      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="text-left px-4 py-3 font-semibold text-navy">Schematic</th>
-              <th className="text-left px-4 py-3 font-semibold text-navy">Alias</th>
-              <th className="text-left px-4 py-3 font-semibold text-navy">Example</th>
-            </tr>
-          </thead>
-          <tbody className="text-[13px]">
-            {generateSchematics.map((s) => (
-              <tr key={s.name} className="border-b border-gray-100 last:border-0">
-                <td className="px-4 py-2.5 font-mono text-brand">{s.name}</td>
-                <td className="px-4 py-2.5 font-mono text-gray-400">{s.alias}</td>
-                <td className="px-4 py-2.5 font-mono text-gray-500">{s.example}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <h3 className="text-base font-bold text-navy mt-6 mb-3">Generate Options</h3>
-      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="text-left px-4 py-3 font-semibold text-navy">Flag</th>
-              <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
-            </tr>
-          </thead>
-          <tbody className="text-[13px]">
-            {[
-              { flag: "--flat", desc: "Do not generate a sub-folder for the element" },
-              { flag: "--no-spec", desc: "Skip generating a spec (test) file" },
-              { flag: "--no-flat", desc: "Enforce creating a sub-folder" },
-              { flag: "--dry-run", desc: "Show what files would be generated" },
-              { flag: "--project [name]", desc: "Target project in a monorepo" },
-              { flag: "--collection [name]", desc: "Use a custom schematics collection" },
-            ].map((o) => (
-              <tr key={o.flag} className="border-b border-gray-100 last:border-0">
-                <td className="px-4 py-2.5 font-mono text-brand">{o.flag}</td>
                 <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
               </tr>
             ))}
@@ -184,105 +148,298 @@ export default function CLIPage() {
         </table>
       </div>
 
-      {/* syntera build */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="build">syntera build</h2>
+      {/* syntara build */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="build">syntara build</h2>
       <Tabs
         tabs={[
           {
             label: "Standard",
-            content: <CodeBlock code={`$ syntera build\n\n[Syntera] Compiling TypeScript...\n[Syntera] Build successful ✓\n[Syntera] Output: ./dist`} />,
+            content: <CodeBlock code={`$ syntara build\n\n[Syntara] Compiling release binary...\n[Syntara] Build successful ✓\n[Syntara] Output: ./target/release/my-app`} />,
           },
           {
-            label: "Watch",
-            content: <CodeBlock code={`$ syntera build --watch\n\n[Syntera] Watching for file changes...\n[Syntera] Build successful ✓`} />,
+            label: "With LTO",
+            content: <CodeBlock code={`$ syntara build --lto\n\n[Syntara] Compiling with link-time optimization...\n[Syntara] Build successful ✓ (optimized binary)`} />,
           },
           {
-            label: "Webpack",
-            content: <CodeBlock code={`$ syntera build --webpack\n\n[Syntera] Building with webpack...\n[Syntera] Bundle: ./dist/main.js (142kb)`} />,
+            label: "Docker",
+            content: <CodeBlock code={`$ syntara build --docker\n\n[Syntara] Building release binary...\n[Syntara] Generating Dockerfile...\n[Syntara] Build successful ✓`} />,
+          },
+          {
+            label: "Cross-compile",
+            content: <CodeBlock code={`$ syntara build --target x86_64-unknown-linux-musl\n\n[Syntara] Cross-compiling for x86_64-unknown-linux-musl...\n[Syntara] Build successful ✓`} />,
           },
         ]}
       />
 
-      {/* syntera start */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="start">syntera start</h2>
-      <Tabs
-        tabs={[
-          {
-            label: "Dev",
-            content: <CodeBlock code={`$ syntera start --watch\n\n[Syntera] Starting in development mode...\n[Syntera] Hot reload: enabled\n[Syntera] http://localhost:3000 ✓`} />,
-          },
-          {
-            label: "Debug",
-            content: <CodeBlock code={`$ syntera start --debug\n\n[Syntera] Debug mode enabled\n[Syntera] Debugger: ws://127.0.0.1:9229\n[Syntera] http://localhost:3000 ✓`} />,
-          },
-          {
-            label: "Production",
-            content: <CodeBlock code={`$ syntera start --prod\n\n[Syntera] Running production build...\n[Syntera] http://localhost:3000 ✓`} />,
-          },
-        ]}
-      />
+      {/* syntara test */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="test">syntara test</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Flag</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { flag: "-f, --filter <NAME>", desc: "Filter tests by name" },
+              { flag: "--coverage", desc: "Generate coverage report" },
+              { flag: "-w, --watch", desc: "Watch for changes and re-run" },
+            ].map((o) => (
+              <tr key={o.flag} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">{o.flag}</td>
+                <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-      {/* syntera info */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="info">syntera info</h2>
+      {/* syntara db */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="db">syntara db</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Subcommand</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { cmd: "migrate", desc: "Run pending migrations (--step N for specific count)" },
+              { cmd: "rollback", desc: "Rollback last migration batch (--steps N)" },
+              { cmd: "reset", desc: "Drop all tables and re-migrate" },
+              { cmd: "refresh", desc: "Reset and re-seed the database" },
+              { cmd: "seed", desc: "Run database seeders (--class <name>)" },
+              { cmd: "status", desc: "Show migration status" },
+              { cmd: "create", desc: "Create the database" },
+              { cmd: "drop", desc: "Drop the database (--force to skip confirmation)" },
+            ].map((o) => (
+              <tr key={o.cmd} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">syntara db {o.cmd}</td>
+                <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* syntara crypto */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="crypto">syntara crypto</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Subcommand</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { cmd: "benchmark", desc: "Benchmark hashing algorithms" },
+              { cmd: "hash <password>", desc: "Hash a password (-a argon2|bcrypt|scrypt)" },
+              { cmd: "verify <password> <hash>", desc: "Verify a password against a hash" },
+              { cmd: "pqc-keygen", desc: "Generate post-quantum keypair (-a kyber|dilithium, -o <dir>)" },
+              { cmd: "encrypt <data>", desc: "Encrypt data with app key" },
+              { cmd: "decrypt <data>", desc: "Decrypt data with app key" },
+              { cmd: "audit", desc: "Audit project cryptography configuration" },
+            ].map((o) => (
+              <tr key={o.cmd} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">syntara crypto {o.cmd}</td>
+                <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* syntara key */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="key">syntara key</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Subcommand</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { cmd: "generate", desc: "Generate a new application key (--show, --force)" },
+              { cmd: "rotate", desc: "Rotate the application key" },
+              { cmd: "jwt", desc: "Generate a JWT secret key (--show, --force)" },
+              { cmd: "session", desc: "Generate a session secret key (--show, --force)" },
+              { cmd: "csrf", desc: "Generate a CSRF secret key (--show, --force)" },
+              { cmd: "all", desc: "Generate all security keys (alias: setup) (--force)" },
+            ].map((o) => (
+              <tr key={o.cmd} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">syntara key {o.cmd}</td>
+                <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* syntara env */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="env">syntara env</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Subcommand</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { cmd: "show", desc: "Show current environment variables" },
+              { cmd: "set <KEY> <VALUE>", desc: "Set an environment variable" },
+              { cmd: "unset <KEY>", desc: "Remove an environment variable" },
+              { cmd: "validate", desc: "Validate the .env file" },
+              { cmd: "setup", desc: "Create .env from .env.example" },
+            ].map((o) => (
+              <tr key={o.cmd} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">syntara env {o.cmd}</td>
+                <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* syntara deploy */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="deploy">syntara deploy</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Subcommand</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { cmd: "docker", desc: "Generate Docker deployment files" },
+              { cmd: "systemd", desc: "Generate systemd service file (--name <name>)" },
+              { cmd: "nginx", desc: "Generate nginx config (--domain <domain> --ssl)" },
+              { cmd: "terraform", desc: "Deploy with Terraform (-e <environment>)" },
+              { cmd: "ansible", desc: "Deploy with Ansible (-e <environment>)" },
+            ].map((o) => (
+              <tr key={o.cmd} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">syntara deploy {o.cmd}</td>
+                <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* syntara infra */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="infra">syntara infra</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Subcommand</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { cmd: "status", desc: "Show infrastructure status" },
+              { cmd: "docker-up", desc: "Start Docker dev environment (-d for background)" },
+              { cmd: "docker-down", desc: "Stop Docker containers" },
+              { cmd: "docker-build", desc: "Build production Docker image" },
+              { cmd: "docker-logs", desc: "View container logs (-f to follow)" },
+              { cmd: "tf-init", desc: "Initialize Terraform" },
+              { cmd: "tf-plan", desc: "Plan Terraform changes" },
+              { cmd: "tf-apply", desc: "Apply Terraform infrastructure" },
+              { cmd: "tf-destroy", desc: "Destroy Terraform infrastructure" },
+              { cmd: "ansible-provision", desc: "Run Ansible provisioning playbook" },
+              { cmd: "ansible-deploy", desc: "Run Ansible deployment playbook" },
+            ].map((o) => (
+              <tr key={o.cmd} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">syntara infra {o.cmd}</td>
+                <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* syntara plugin */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="plugin">syntara plugin</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Subcommand</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { cmd: "list", desc: "List installed plugins" },
+              { cmd: "add <name>", desc: "Install a plugin" },
+              { cmd: "remove <name>", desc: "Remove a plugin" },
+            ].map((o) => (
+              <tr key={o.cmd} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">syntara plugin {o.cmd}</td>
+                <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* syntara info */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="info">syntara info</h2>
       <CodeBlock
-        code={`$ syntera info
-
- _____             _
-|   __|_ _ ___ ___| |_ ___ ___ ___
-|__   | | |   |  _|   | -_|  _| .'|
-|_____|_  |_|_|_| |_|_|___|_| |__,|
-      |___|
-
-[System Information]
-OS Version     : Linux 6.x
-NodeJS Version : v20.11.0
-npm Version    : 10.2.4
-
-[Syntera CLI]
-CLI Version    : 4.0.0
-
-[Syntera Platform]
-core           : 4.0.0
-common         : 4.0.0
-config         : 4.0.0
-microservices  : 4.0.0
-websockets     : 4.0.0
-testing        : 4.0.0`}
+        code={`$ syntara info\n\n[System Information]\nOS Version     : Linux 6.x\nRust Version   : 1.82.0\nCargo Version  : 1.82.0\n\n[Syntara CLI]\nCLI Version    : 0.2.0\n\n[Syntara Crates]\nsyntara-core   : 0.1.0\nsyntara-crypto : 0.1.0\nsyntara-orm    : 0.1.0\nsyntara-macros : 0.1.0\n\n[Project]\nDatabase       : PostgreSQL\nCrypto Mode    : ML-KEM-1024 + ML-DSA-87\nInfra Mode     : Full Stack`}
       />
 
-      {/* syntera add */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="add">syntera add</h2>
-      <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
-        Add an official Syntera library with automatic configuration:
-      </p>
-      <CodeBlock
-        code={`$ syntera add @syntera/graphql
+      {/* Utility commands */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="utility">Utility Commands</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Command</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Flags</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Description</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { cmd: "syntara init", flags: "--defaults", desc: "Initialize Syntara in existing project" },
+              { cmd: "syntara clean", flags: "--all", desc: "Remove build artifacts (--all includes target/)" },
+              { cmd: "syntara update", flags: "--check", desc: "Check/apply framework updates" },
+              { cmd: "syntara lint", flags: "--fix", desc: "Run clippy linter (--fix to auto-fix)" },
+              { cmd: "syntara format", flags: "--check", desc: "Format code with rustfmt (alias: fmt)" },
+              { cmd: "syntara doctor", flags: "-", desc: "Run health check on toolchain and project" },
+              { cmd: "syntara routes", flags: "--json, -m <METHOD>", desc: "List registered routes" },
+            ].map((o) => (
+              <tr key={o.cmd} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">{o.cmd}</td>
+                <td className="px-4 py-2.5 font-mono text-gray-400">{o.flags}</td>
+                <td className="px-4 py-2.5 text-gray-500">{o.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-✔ Package installed
-✔ Import added to AppModule
-✔ Configuration generated
-
-# Available libraries:
-# @syntera/graphql       - GraphQL support
-# @syntera/typeorm       - TypeORM database integration
-# @syntera/mongoose      - Mongoose MongoDB integration
-# @syntera/swagger       - OpenAPI/Swagger documentation
-# @syntera/passport      - Authentication strategies
-# @syntera/jwt           - JWT token utilities
-# @syntera/config        - Configuration management
-# @syntera/cache         - Caching layer
-# @syntera/bull          - Queue management
-# @syntera/event-emitter - Event-driven architecture
-# @syntera/schedule      - Task scheduling (cron)
-# @syntera/throttler     - Rate limiting`}
-      />
+      {/* Generate */}
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="generate">syntara generate (22 types)</h2>
+      <CodeBlock code="$ syntara generate <type> <name> [options]" />
+      <div className="border border-gray-200 rounded-lg overflow-hidden mt-4 mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Type</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Example</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {generateTypes.map((t) => (
+              <tr key={t.name} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">{t.name}</td>
+                <td className="px-4 py-2.5 font-mono text-gray-500">{t.example}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <div className="mt-12 p-6 bg-gray-50 border border-gray-200 rounded-lg">
         <h3 className="text-base font-bold text-navy mb-2">Related</h3>
         <ul className="space-y-2 text-sm text-gray-500">
-          <li>→ <Link href="/docs/cli/commands" className="text-brand font-semibold hover:underline">Full command details</Link></li>
+          <li>→ <Link href="/docs/cli/commands" className="text-brand font-semibold hover:underline">Full command details with every flag</Link></li>
           <li>→ <Link href="/docs/cli/generators" className="text-brand font-semibold hover:underline">Generator deep dive</Link></li>
-          <li>→ <Link href="/docs/cli/config" className="text-brand font-semibold hover:underline">CLI configuration file</Link></li>
+          <li>→ <Link href="/docs/cli/config" className="text-brand font-semibold hover:underline">syntara.toml configuration</Link></li>
         </ul>
       </div>
     </div>

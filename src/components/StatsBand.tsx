@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
 const stats = [
-  { value: 2500000, label: "Monthly downloads", display: (n: number) => `${(n / 1_000_000).toFixed(1)}M+` },
-  { value: 48000, label: "GitHub stars", display: (n: number) => `${(n / 1000).toFixed(0)}K+` },
-  { value: 350, label: "Contributors", display: (n: number) => `${n}+` },
-  { value: 120, label: "Releases", display: (n: number) => `${n}+` },
-  { value: 50000, label: "Enterprise users", display: (n: number) => `${(n / 1000).toFixed(0)}K+` },
-  { value: 90, label: "Countries", display: (n: number) => `${n}+` },
+  { value: 100, label: "Databases", display: (n: number) => `${n}+` },
+  { value: 18, label: "Crypto Modes", display: (n: number) => `${n}` },
+  { value: 30, label: "Infra Modes", display: (n: number) => `${n}+` },
+  { value: 22, label: "Generators", display: (n: number) => `${n}` },
+  { value: 5, label: "Crates", display: (n: number) => `${n}` },
+  { value: 48, label: "Templates", display: (n: number) => `${n}+` },
 ];
 
 function Counter({ target, display }: { target: number; display: (n: number) => string }) {
@@ -47,7 +47,7 @@ export default function StatsBand() {
           transition={{ duration: 0.5 }}
           className="text-center text-2xl font-bold mb-10 opacity-90"
         >
-          Trusted for scale
+          Built for scale &amp; security
         </motion.h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
           {stats.map((s, i) => (

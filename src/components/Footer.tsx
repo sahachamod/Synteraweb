@@ -4,20 +4,41 @@ import Link from "next/link";
 
 const columns = [
   {
-    title: "Products",
-    links: ["Syntera CLI", "Module System", "Microservices", "GraphQL", "WebSockets"],
+    title: "Framework",
+    links: [
+      { label: "syntara-core", href: "/docs" },
+      { label: "syntara-crypto", href: "/docs" },
+      { label: "syntara-orm", href: "/docs" },
+      { label: "syntara-macros", href: "/docs" },
+      { label: "syntara-cli", href: "/docs/cli" },
+    ],
   },
   {
-    title: "Tools",
-    links: ["Syntera Cloud", "Observe", "Devtools", "API Gateway"],
+    title: "Infrastructure",
+    links: [
+      { label: "Docker", href: "/docs" },
+      { label: "Terraform", href: "/docs" },
+      { label: "Ansible", href: "/docs" },
+      { label: "Kubernetes", href: "/docs" },
+    ],
   },
   {
     title: "Resources",
-    links: ["Documentation", "Tutorials", "Blog", "Courses", "Enterprise Support"],
+    links: [
+      { label: "Documentation", href: "/docs" },
+      { label: "Installation", href: "/docs/installation" },
+      { label: "CLI Reference", href: "/docs/cli" },
+      { label: "GitHub", href: "https://github.com/sahachamod/Syntera" },
+    ],
   },
   {
-    title: "Company",
-    links: ["About", "Careers", "Contact", "Security", "Legal"],
+    title: "Community",
+    links: [
+      { label: "Contributing", href: "https://github.com/sahachamod/Syntera" },
+      { label: "Issues", href: "https://github.com/sahachamod/Syntera/issues" },
+      { label: "Releases", href: "https://github.com/sahachamod/Syntera/releases" },
+      { label: "License (MIT)", href: "https://github.com/sahachamod/Syntera/blob/main/LICENSE" },
+    ],
   },
 ];
 
@@ -28,7 +49,7 @@ export default function Footer() {
         {/* Newsletter */}
         <div className="text-center mb-14 pb-14 border-b border-gray-200">
           <h3 className="text-xl font-bold text-navy mb-2">Stay in the loop</h3>
-          <p className="text-sm text-gray-500 mb-5">Get the latest Syntera Frame news, updates, and community highlights.</p>
+          <p className="text-sm text-gray-500 mb-5">Get the latest Syntara Framework news, updates, and community highlights.</p>
           <form className="flex gap-2 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
             <input
               type="email"
@@ -53,14 +74,14 @@ export default function Footer() {
                 <rect width="32" height="32" rx="4" fill="#1a1f36" />
                 <path d="M8 10h16v2H8zm0 5h12v2H8zm0 5h14v2H8z" fill="#ff6b35" />
               </svg>
-              Syntera Frame
+              Syntara Framework
             </Link>
             <p className="text-[13px] text-gray-400 leading-relaxed mb-4 max-w-[260px]">
-              A progressive framework for building efficient, reliable, and
-              scalable server-side applications.
+              A production-grade, security-first full-stack web framework
+              for Rust. Post-quantum crypto, 100+ databases, 30+ infra modes.
             </p>
             <div className="flex gap-4">
-              <Link href="#" className="text-gray-400 hover:text-navy transition" aria-label="GitHub">
+              <Link href="https://github.com/sahachamod/Syntera" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-navy transition" aria-label="GitHub">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
                 </svg>
@@ -68,11 +89,6 @@ export default function Footer() {
               <Link href="#" className="text-gray-400 hover:text-navy transition" aria-label="X">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </Link>
-              <Link href="#" className="text-gray-400 hover:text-navy transition" aria-label="LinkedIn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                 </svg>
               </Link>
               <Link href="#" className="text-gray-400 hover:text-navy transition" aria-label="Discord">
@@ -91,11 +107,12 @@ export default function Footer() {
               <div className="flex flex-col gap-2">
                 {col.links.map((link) => (
                   <Link
-                    key={link}
-                    href="#"
+                    key={link.label}
+                    href={link.href}
+                    {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="text-[13px] text-gray-500 hover:text-brand transition"
                   >
-                    {link}
+                    {link.label}
                   </Link>
                 ))}
               </div>
@@ -106,7 +123,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="flex flex-col md:flex-row items-center justify-between py-5 border-t border-gray-200 gap-4">
           <p className="text-xs text-gray-400">
-            © 2024–2026 Syntera Frame. Released under the MIT License.
+            © 2024–2026 Syntara Framework. Released under the MIT License.
           </p>
           <p className="text-xs text-gray-400">
             Developed by{" "}
@@ -117,7 +134,6 @@ export default function Footer() {
           <div className="flex gap-5">
             <Link href="#" className="text-xs text-gray-400 hover:text-navy transition">Privacy Policy</Link>
             <Link href="#" className="text-xs text-gray-400 hover:text-navy transition">Terms of Service</Link>
-            <Link href="#" className="text-xs text-gray-400 hover:text-navy transition">Cookie Settings</Link>
           </div>
         </div>
       </div>

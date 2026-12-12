@@ -4,24 +4,24 @@ import Link from "next/link";
 import AnimateOnScroll from "./AnimateOnScroll";
 
 const checkItems = [
-  "Technical guidance and architecture review",
-  "Team training and mentoring sessions",
-  "Security audits and performance tuning",
-  "Code reviews and best practices",
-  "Long-term support and upgrade assistance",
-  "Priority issue resolution with SLA",
+  "Post-quantum cryptography enabled by default",
+  "Zero-cost abstractions with Rust safety guarantees",
+  "100+ database drivers with auto-configuration",
+  "Infrastructure-as-code generation (Terraform, Ansible, K8s)",
+  "Security audits with syntara crypto audit and syntara doctor",
+  "MIT licensed — free for commercial and enterprise use",
 ];
 
 const testimonials = [
   {
     quote:
-      "Syntera Frame transformed how we build backend services. The modular architecture and built-in tooling cut our development time in half.",
+      "Syntara gave us post-quantum security out of the box. The ML-KEM-1024 integration and auto-generated Terraform configs cut our security infrastructure setup from weeks to hours.",
     name: "Jamie Delgado",
     role: "VP of Engineering, TechVault",
   },
   {
     quote:
-      "The enterprise support team helped us migrate 40 services in under three months. Their expertise was invaluable.",
+      "We migrated from Node.js to Syntara and saw 10x throughput improvement. The Laravel-style DX made the transition seamless for our team.",
     name: "Alex Kim",
     role: "CTO, NovaSoft",
   },
@@ -44,15 +44,15 @@ export default function Enterprise() {
           <AnimateOnScroll direction="left">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand mb-2.5">
-                Enterprise
+                Enterprise Ready
               </p>
               <h2 className="text-[1.875rem] font-extrabold leading-tight tracking-tight text-navy mb-4">
-                Official support from the team behind Syntera Frame
+                Production-grade security and performance from day one
               </h2>
               <p className="text-base text-gray-500 leading-relaxed mb-6">
-                Get direct access to framework maintainers for architecture
-                reviews, performance optimization, security audits, and migration
-                assistance.
+                Built with Rust&apos;s memory safety, fearless concurrency, and
+                NIST-standardized post-quantum cryptography. Syntara is designed
+                for applications where security and performance are non-negotiable.
               </p>
               <ul className="space-y-3 mb-6">
                 {checkItems.map((item) => (
@@ -63,10 +63,12 @@ export default function Enterprise() {
                 ))}
               </ul>
               <Link
-                href="#"
+                href="https://github.com/sahachamod/Syntera"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center px-6 py-2.5 text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand-hover transition"
               >
-                Contact Sales →
+                View on GitHub →
               </Link>
             </div>
           </AnimateOnScroll>

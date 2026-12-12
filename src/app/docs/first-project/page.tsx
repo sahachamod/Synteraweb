@@ -6,207 +6,67 @@ export default function FirstProjectPage() {
     <div>
       <h1 className="text-3xl font-extrabold text-navy tracking-tight mb-3">First Project</h1>
       <p className="text-lg text-gray-500 leading-relaxed mb-8">
-        Build a complete REST API in under 5 minutes with Syntera Frame.
+        Build a complete REST API in Rust in under 5 minutes with Syntara.
       </p>
 
-      {/* Create */}
       <h2 className="text-xl font-bold text-navy mt-10 mb-4">1. Create the Project</h2>
       <Tabs
         tabs={[
-          { label: "npm", content: <CodeBlock code="$ npm i -g @syntera/cli\n$ syntera new todo-api" /> },
-          { label: "yarn", content: <CodeBlock code="$ yarn global add @syntera/cli\n$ syntera new todo-api" /> },
-          { label: "pnpm", content: <CodeBlock code="$ pnpm add -g @syntera/cli\n$ syntera new todo-api" /> },
-          { label: "bun", content: <CodeBlock code="$ bun add -g @syntera/cli\n$ syntera new todo-api" /> },
+          { label: "Interactive", content: <CodeBlock code={`$ syntara new todo-api\n\n? Select database: PostgreSQL\n? Select cryptography: ML-KEM-1024 + ML-DSA-87\n? Select infrastructure: Docker Only\n\n✅ Project todo-api created!`} /> },
+          { label: "Defaults", content: <CodeBlock code="$ syntara new todo-api --defaults" /> },
         ]}
       />
 
-      {/* Generate Resources */}
       <h2 className="text-xl font-bold text-navy mt-10 mb-4">2. Generate a Resource</h2>
       <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
-        Use the CLI to generate a complete CRUD resource with controller, service, DTOs, and tests:
+        Generate a full CRUD resource — controller, model, migration, service, DTO, and tests:
       </p>
       <CodeBlock
-        code={`$ cd todo-api
-$ syntera generate resource todos
-
-? What transport layer? REST API
-? Generate CRUD entry points? Yes
-
-CREATE src/todos/todos.controller.ts
-CREATE src/todos/todos.controller.spec.ts
-CREATE src/todos/todos.service.ts
-CREATE src/todos/todos.service.spec.ts
-CREATE src/todos/todos.module.ts
-CREATE src/todos/dto/create-todo.dto.ts
-CREATE src/todos/dto/update-todo.dto.ts
-CREATE src/todos/entities/todo.entity.ts
-UPDATE src/app.module.ts`}
+        code={`$ cd todo-api\n$ syntara generate resource todos --api\n\nCREATE src/app/http/controllers/todos_controller.rs\nCREATE src/app/models/todo.rs\nCREATE src/app/services/todos_service.rs\nCREATE src/app/http/requests/create_todo_dto.rs\nCREATE database/migrations/2024_01_15_create_todos_table.rs\nCREATE src/routes/todos.rs\nCREATE tests/todos_test.rs\nUPDATE src/routes/api.rs`}
       />
 
-      {/* Define Entity */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">3. Define the Entity</h2>
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">3. Define the Model</h2>
       <CodeBlock
-        code={`export class Todo {
-  id: number;
-  title: string;
-  description: string;
-  completed: boolean;
-  createdAt: Date;
-}`}
-        filename="src/todos/entities/todo.entity.ts"
-        lang="typescript"
+        code={`use serde::{Deserialize, Serialize};\nuse chrono::NaiveDateTime;\n\n#[derive(Debug, Serialize, Deserialize, Clone)]\npub struct Todo {\n    pub id: i32,\n    pub title: String,\n    pub description: Option<String>,\n    pub completed: bool,\n    pub created_at: NaiveDateTime,\n    pub updated_at: NaiveDateTime,\n}`}
+        filename="src/app/models/todo.rs"
+        lang="rust"
       />
 
-      {/* DTOs */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">4. Add Validation</h2>
-      <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
-        Install validation packages and create DTOs:
-      </p>
-      <CodeBlock code="$ npm install class-validator class-transformer" />
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">4. Create the DTO</h2>
       <CodeBlock
-        code={`import { IsString, IsBoolean, IsOptional, MinLength } from 'class-validator';
-
-export class CreateTodoDto {
-  @IsString()
-  @MinLength(3)
-  title: string;
-
-  @IsString()
-  @IsOptional()
-  description?: string;
-
-  @IsBoolean()
-  @IsOptional()
-  completed?: boolean;
-}`}
-        filename="src/todos/dto/create-todo.dto.ts"
-        lang="typescript"
+        code={`use serde::Deserialize;\nuse syntara_core::validation::Validate;\n\n#[derive(Debug, Deserialize, Validate)]\npub struct CreateTodoDto {\n    #[validate(min_length = 3)]\n    pub title: String,\n    pub description: Option<String>,\n    pub completed: Option<bool>,\n}`}
+        filename="src/app/http/requests/create_todo_dto.rs"
+        lang="rust"
       />
 
-      {/* Service */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">5. Implement the Service</h2>
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">5. Write the Controller</h2>
       <CodeBlock
-        code={`import { Injectable, NotFoundException } from '@syntera/common';
-import { CreateTodoDto } from './dto/create-todo.dto';
-import { UpdateTodoDto } from './dto/update-todo.dto';
-import { Todo } from './entities/todo.entity';
-
-@Injectable()
-export class TodosService {
-  private todos: Todo[] = [];
-  private idCounter = 1;
-
-  create(dto: CreateTodoDto): Todo {
-    const todo: Todo = {
-      id: this.idCounter++,
-      title: dto.title,
-      description: dto.description ?? '',
-      completed: dto.completed ?? false,
-      createdAt: new Date(),
-    };
-    this.todos.push(todo);
-    return todo;
-  }
-
-  findAll(): Todo[] {
-    return this.todos;
-  }
-
-  findOne(id: number): Todo {
-    const todo = this.todos.find((t) => t.id === id);
-    if (!todo) throw new NotFoundException(\`Todo #\${id} not found\`);
-    return todo;
-  }
-
-  update(id: number, dto: UpdateTodoDto): Todo {
-    const todo = this.findOne(id);
-    Object.assign(todo, dto);
-    return todo;
-  }
-
-  remove(id: number): void {
-    const index = this.todos.findIndex((t) => t.id === id);
-    if (index === -1) throw new NotFoundException(\`Todo #\${id} not found\`);
-    this.todos.splice(index, 1);
-  }
-}`}
-        filename="src/todos/todos.service.ts"
-        lang="typescript"
+        code={`use syntara_core::prelude::*;\nuse crate::app::models::todo::Todo;\nuse crate::app::http::requests::create_todo_dto::CreateTodoDto;\n\npub async fn index(State(state): State<AppState>) -> impl IntoResponse {\n    let todos = state.db.query("SELECT * FROM todos").await.unwrap();\n    Json(todos)\n}\n\npub async fn store(\n    State(state): State<AppState>,\n    Json(dto): Json<CreateTodoDto>,\n) -> impl IntoResponse {\n    let todo = state.db.query(\n        "INSERT INTO todos (title, description, completed) VALUES ($1, $2, $3) RETURNING *",\n    ).bind(&dto.title).bind(&dto.description).bind(dto.completed.unwrap_or(false))\n    .fetch_one().await.unwrap();\n\n    (StatusCode::CREATED, Json(todo))\n}\n\npub async fn show(\n    State(state): State<AppState>,\n    Path(id): Path<i32>,\n) -> impl IntoResponse {\n    match state.db.query("SELECT * FROM todos WHERE id = $1").bind(id).fetch_optional().await.unwrap() {\n        Some(todo) => Json(json!(todo)).into_response(),\n        None => StatusCode::NOT_FOUND.into_response(),\n    }\n}\n\npub async fn destroy(\n    State(state): State<AppState>,\n    Path(id): Path<i32>,\n) -> impl IntoResponse {\n    state.db.query("DELETE FROM todos WHERE id = $1").bind(id).execute().await.unwrap();\n    StatusCode::NO_CONTENT\n}`}
+        filename="src/app/http/controllers/todos_controller.rs"
+        lang="rust"
       />
 
-      {/* Controller */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">6. The Controller</h2>
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">6. Register Routes</h2>
       <CodeBlock
-        code={`import { Controller, Get, Post, Put, Delete, Body, Param } from '@syntera/common';
-import { TodosService } from './todos.service';
-import { CreateTodoDto } from './dto/create-todo.dto';
-import { UpdateTodoDto } from './dto/update-todo.dto';
-
-@Controller('todos')
-export class TodosController {
-  constructor(private readonly todosService: TodosService) {}
-
-  @Post()
-  create(@Body() dto: CreateTodoDto) {
-    return this.todosService.create(dto);
-  }
-
-  @Get()
-  findAll() {
-    return this.todosService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: number) {
-    return this.todosService.findOne(id);
-  }
-
-  @Put(':id')
-  update(@Param('id') id: number, @Body() dto: UpdateTodoDto) {
-    return this.todosService.update(id, dto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: number) {
-    return this.todosService.remove(id);
-  }
-}`}
-        filename="src/todos/todos.controller.ts"
-        lang="typescript"
+        code={`use axum::routing::{get, post, delete};\nuse axum::Router;\nuse crate::app::http::controllers::todos_controller;\n\npub fn routes() -> Router<AppState> {\n    Router::new()\n        .route("/todos", get(todos_controller::index).post(todos_controller::store))\n        .route("/todos/:id", get(todos_controller::show).delete(todos_controller::destroy))\n}`}
+        filename="src/routes/api.rs"
+        lang="rust"
       />
 
-      {/* Run */}
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">7. Run & Test</h2>
-      <CodeBlock code="$ npm run start:dev" />
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">7. Run Migrations & Serve</h2>
+      <CodeBlock code={`$ syntara db migrate\n\n[Syntara] Running migrations...\n✓ 2024_01_15_create_todos_table\n\n$ syntara serve\n\n[Syntara] Server running on http://127.0.0.1:3000\n[Syntara] Hot reload enabled ✓`} />
       <p className="text-[15px] text-gray-500 leading-relaxed my-4">Test the endpoints:</p>
       <CodeBlock
-        code={`# Create a todo
-$ curl -X POST http://localhost:3000/todos \\
-  -H "Content-Type: application/json" \\
-  -d '{"title": "Learn Syntera", "description": "Build awesome APIs"}'
-
-# List all todos
-$ curl http://localhost:3000/todos
-
-# Get a specific todo
-$ curl http://localhost:3000/todos/1
-
-# Update a todo
-$ curl -X PUT http://localhost:3000/todos/1 \\
-  -H "Content-Type: application/json" \\
-  -d '{"completed": true}'
-
-# Delete a todo
-$ curl -X DELETE http://localhost:3000/todos/1`}
+        code={`# Create a todo\n$ curl -X POST http://127.0.0.1:3000/api/todos \\\n  -H "Content-Type: application/json" \\\n  -d '{"title": "Learn Syntara", "description": "Build Rust APIs"}'\n\n# List all todos\n$ curl http://127.0.0.1:3000/api/todos\n\n# Get a specific todo\n$ curl http://127.0.0.1:3000/api/todos/1\n\n# Delete a todo\n$ curl -X DELETE http://127.0.0.1:3000/api/todos/1`}
       />
 
       <div className="mt-12 p-6 bg-gray-50 border border-gray-200 rounded-lg">
         <h3 className="text-base font-bold text-navy mb-2">What&apos;s Next?</h3>
         <ul className="space-y-2 text-sm text-gray-500">
-          <li>→ <a href="/docs/features/database" className="text-brand font-semibold hover:underline">Add a database</a></li>
-          <li>→ <a href="/docs/features/auth" className="text-brand font-semibold hover:underline">Add authentication</a></li>
-          <li>→ <a href="/docs/features/validation" className="text-brand font-semibold hover:underline">Advanced validation</a></li>
-          <li>→ <a href="/docs/deployment" className="text-brand font-semibold hover:underline">Deploy to production</a></li>
+          <li>→ <a href="/docs/features/microservices" className="text-brand font-semibold hover:underline">ORM &amp; Database</a> — 100+ databases with auto-configuration</li>
+          <li>→ <a href="/docs/features/di" className="text-brand font-semibold hover:underline">Post-Quantum Crypto</a> — ML-KEM, ML-DSA, hybrid modes</li>
+          <li>→ <a href="/docs/guards" className="text-brand font-semibold hover:underline">Authentication Guards</a> — JWT, RBAC, session auth</li>
+          <li>→ <a href="/docs/deployment" className="text-brand font-semibold hover:underline">Deploy to production</a> — Docker, Terraform, Ansible</li>
         </ul>
       </div>
     </div>

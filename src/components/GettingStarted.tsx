@@ -7,20 +7,20 @@ const steps = [
   {
     num: "1",
     title: "Install",
-    code: "$ npm i -g @syntera/cli",
-    desc: "Install the Syntera CLI globally to access project scaffolding and code generation tools.",
+    code: "$ curl -sSf https://raw.githubusercontent.com/sahachamod/Syntera/main/install.sh | sh",
+    desc: "One-command installer for Linux and macOS. Auto-detects your distro, installs Rust toolchain and Syntara CLI. PowerShell script available for Windows.",
   },
   {
     num: "2",
     title: "Create",
-    code: "$ syntera new my-app",
-    desc: "Scaffold a new project with sensible defaults, TypeScript configuration, and testing setup.",
+    code: "$ syntara new my-app",
+    desc: "Interactive project scaffolding — choose your database, cryptography mode, and infrastructure setup. Or use --defaults for recommended config.",
   },
   {
     num: "3",
-    title: "Run",
-    code: "$ cd my-app && npm run start:dev",
-    desc: "Start the development server with hot reload. Your API is live at localhost:3000.",
+    title: "Serve",
+    code: "$ cd my-app && syntara serve",
+    desc: "Start the development server with hot reload. Your Axum-powered API is live at localhost:3000 with post-quantum crypto enabled.",
   },
 ];
 
@@ -38,8 +38,8 @@ export default function GettingStarted() {
             </h2>
             <p className="text-base text-gray-500 leading-relaxed">
               Install the CLI, create a project, and start building. The
-              framework handles the architecture so you can focus on business
-              logic.
+              framework handles cryptography, database configuration, and
+              infrastructure so you can focus on business logic.
             </p>
           </div>
         </AnimateOnScroll>
@@ -64,13 +64,15 @@ export default function GettingStarted() {
         <AnimateOnScroll>
           <div className="flex gap-3 flex-wrap">
             <Link
-              href="#"
+              href="/docs"
               className="inline-flex items-center px-6 py-2.5 text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand-hover transition"
             >
               Read the Docs →
             </Link>
             <Link
-              href="#"
+              href="https://github.com/sahachamod/Syntera"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-2.5 text-sm font-semibold rounded-md border border-gray-300 text-navy hover:border-navy transition"
             >
               View on GitHub →

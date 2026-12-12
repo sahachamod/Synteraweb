@@ -5,27 +5,26 @@ import Link from "next/link";
 
 const products = [
   {
-    group: "Build",
+    group: "Core",
     items: [
-      { name: "Syntera CLI", desc: "Command line tools for rapid development" },
-      { name: "Module System", desc: "Modular architecture with dependency injection" },
-      { name: "GraphQL", desc: "First-class GraphQL support and tooling" },
+      { name: "syntara-core", desc: "Axum HTTP, JWT auth, RBAC, rate limiting" },
+      { name: "syntara-crypto", desc: "ML-KEM, ML-DSA, AES, ChaCha20, Ed25519" },
+      { name: "syntara-orm", desc: "100+ databases, migrations, query builder" },
     ],
   },
   {
-    group: "Connect",
+    group: "Tooling",
     items: [
-      { name: "API Gateway", desc: "Built-in API gateway and routing" },
-      { name: "Microservices", desc: "Distributed services with multiple transports" },
-      { name: "WebSockets", desc: "Real-time bidirectional communication" },
+      { name: "syntara-cli", desc: "21 commands, 22 generators, 48+ templates" },
+      { name: "syntara-macros", desc: "#[controller], #[model], derive macros" },
     ],
   },
   {
-    group: "Deploy",
+    group: "Infrastructure",
     items: [
-      { name: "Syntera Cloud", desc: "Managed hosting for Frame applications" },
-      { name: "Observe", desc: "Monitoring and performance analytics" },
-      { name: "Devtools", desc: "Visual debugging and graph explorer" },
+      { name: "Docker & K8s", desc: "Auto-generated Dockerfile and manifests" },
+      { name: "Terraform", desc: "Cloud infrastructure provisioning" },
+      { name: "Ansible", desc: "Security hardening and deployment" },
     ],
   },
 ];
@@ -44,9 +43,9 @@ export default function Header() {
     <>
       {/* Announcement */}
       <div className="bg-navy text-white text-center text-[13px] py-2.5 px-4">
-        <span className="opacity-80">Syntera Frame v4.0 is now available with built-in SSR support.</span>
-        <Link href="#" className="text-brand font-semibold ml-2 hover:underline">
-          Read the release notes →
+        <span className="opacity-80">Syntara Framework v0.2.0 — Post-quantum crypto with ML-KEM-1024 + ML-DSA-87.</span>
+        <Link href="https://github.com/sahachamod/Syntera" target="_blank" rel="noopener noreferrer" className="text-brand font-semibold ml-2 hover:underline">
+          View on GitHub →
         </Link>
       </div>
 
@@ -62,7 +61,7 @@ export default function Header() {
               <rect width="32" height="32" rx="4" fill="#1a1f36" />
               <path d="M8 10h16v2H8zm0 5h12v2H8zm0 5h14v2H8z" fill="#ff6b35" />
             </svg>
-            Syntera Frame
+            Syntara Framework
           </Link>
 
           {/* Desktop nav */}
@@ -84,7 +83,7 @@ export default function Header() {
                       {col.items.map((item) => (
                         <Link
                           key={item.name}
-                          href="#"
+                          href="/docs"
                           className="block px-3 py-2 rounded-md text-sm font-medium text-navy hover:bg-gray-50 transition"
                         >
                           {item.name}
@@ -105,20 +104,15 @@ export default function Header() {
             <Link href="/docs" className="px-3 py-2 text-sm font-medium text-gray-500 rounded-md hover:text-navy hover:bg-gray-50 transition">
               Documentation
             </Link>
-            <Link href="#resources" className="px-3 py-2 text-sm font-medium text-gray-500 rounded-md hover:text-navy hover:bg-gray-50 transition">
-              Resources
-            </Link>
-            <Link href="#" className="px-3 py-2 text-sm font-medium text-gray-500 rounded-md hover:text-navy hover:bg-gray-50 transition">
-              Pricing
+            <Link href="https://github.com/sahachamod/Syntera" target="_blank" rel="noopener noreferrer" className="px-3 py-2 text-sm font-medium text-gray-500 rounded-md hover:text-navy hover:bg-gray-50 transition">
+              GitHub
             </Link>
           </nav>
 
           {/* Desktop actions */}
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Link
-              href="https://buymeacoffee.com/sahanchamod"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/buy-coffee"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-semibold rounded-md bg-[#FFDD00] text-[#000000] hover:bg-[#FFDD00]/90 transition"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -129,10 +123,10 @@ export default function Header() {
               </svg>
               Buy me a coffee
             </Link>
-            <Link href="#" className="px-4 py-2 text-sm font-semibold rounded-md border border-gray-300 text-navy bg-white hover:bg-gray-50 transition">
-              Download
+            <Link href="/docs/installation" className="px-4 py-2 text-sm font-semibold rounded-md border border-gray-300 text-navy bg-white hover:bg-gray-50 transition">
+              Install
             </Link>
-            <Link href="#" className="px-4 py-2 text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand-hover transition">
+            <Link href="/docs" className="px-4 py-2 text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand-hover transition">
               Get Started
             </Link>
           </div>
@@ -154,26 +148,29 @@ export default function Header() {
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 top-[104px] bg-white z-40 overflow-y-auto">
           <nav className="p-6 flex flex-col gap-3">
-            {["Products", "Solutions", "Documentation", "Resources", "Pricing"].map((item) => (
+            {[
+              { label: "Products", href: "#products" },
+              { label: "Solutions", href: "#solutions" },
+              { label: "Documentation", href: "/docs" },
+              { label: "GitHub", href: "https://github.com/sahachamod/Syntera" },
+            ].map((item) => (
               <Link
-                key={item}
-                href="#"
+                key={item.label}
+                href={item.href}
                 className="text-base font-medium text-gray-500 py-2"
                 onClick={() => setMobileOpen(false)}
               >
-                {item}
+                {item.label}
               </Link>
             ))}
             <hr className="border-gray-200 my-2" />
             <Link
-              href="https://buymeacoffee.com/sahanchamod"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/buy-coffee"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md bg-[#FFDD00] text-[#000000]"
             >
               ☕ Buy me a coffee
             </Link>
-            <Link href="#" className="mt-1 text-center px-5 py-2.5 text-sm font-semibold rounded-md bg-brand text-white">
+            <Link href="/docs" className="mt-1 text-center px-5 py-2.5 text-sm font-semibold rounded-md bg-brand text-white">
               Get Started
             </Link>
           </nav>

@@ -3,14 +3,6 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-const codeLines = [
-  { text: "import", cls: "text-purple-300" },
-  { text: " { Controller, Get } ", cls: "text-white/85" },
-  { text: "from", cls: "text-purple-300" },
-  { text: " '@syntera/core'", cls: "text-green-300" },
-  { text: ";", cls: "text-white/85" },
-];
-
 export default function Hero() {
   return (
     <section className="py-16 md:py-20 border-b border-gray-100">
@@ -23,7 +15,7 @@ export default function Hero() {
               transition={{ duration: 0.4 }}
               className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand mb-4"
             >
-              Progressive Web Framework
+              Security-First Rust Framework
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -31,7 +23,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-3xl md:text-[2.5rem] font-extrabold leading-[1.15] tracking-tight text-navy mb-5"
             >
-              Build efficient, scalable server-side applications
+              Build the future. Securely.
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -39,9 +31,9 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-[17px] text-gray-500 leading-relaxed mb-7 max-w-lg"
             >
-              Syntera Frame provides a robust architecture for TypeScript and
-              Node.js applications. From single-file APIs to enterprise-grade
-              distributed systems.
+              Syntara is a production-grade, security-first full-stack web
+              framework for Rust. 100+ databases, 18 crypto modes including
+              post-quantum, 30+ infrastructure modes, and a Laravel-inspired DX.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -73,25 +65,22 @@ export default function Hero() {
           >
             <div className="flex bg-navy-dark border-b border-white/[0.08]">
               <button className="px-4 py-2.5 text-xs font-medium text-white/90 border-b-2 border-brand bg-white/[0.03]">
-                app.controller.ts
+                main.rs
               </button>
               <button className="px-4 py-2.5 text-xs font-medium text-white/40 hover:text-white/60 transition">
-                app.module.ts
+                routes/api.rs
               </button>
             </div>
             <pre className="p-5 text-[13px] leading-7 text-white/85 overflow-x-auto font-mono">
-              <code>{codeLines.map((l, i) => (
-                <span key={i} className={l.cls}>{l.text}</span>
-              ))}
+              <code><span className="text-purple-300">use</span> <span className="text-blue-300">syntara_core</span>::<span className="text-blue-300">prelude</span>::<span className="text-yellow-300">*</span>;
 {`
-
-`}<span className="text-yellow-300">@Controller</span>(<span className="text-green-300">&apos;hello&apos;</span>)
-<span className="text-purple-300">export class</span> <span className="text-blue-300">HelloController</span> {`{`}
-
-  <span className="text-yellow-300">@Get</span>()
-  getHello(): <span className="text-blue-300">string</span> {`{`}
-    <span className="text-purple-300">return</span> <span className="text-green-300">&apos;Hello, World!&apos;</span>;
-  {`}`}
+`}
+<span className="text-purple-300">pub async fn</span> <span className="text-blue-300">index</span>() -&gt; <span className="text-purple-300">impl</span> <span className="text-blue-300">IntoResponse</span> {`{`}
+{"  "}<span className="text-blue-300">Json</span>(<span className="text-blue-300">json!</span>({`{`}
+{"    "}<span className="text-green-300">&quot;status&quot;</span>: <span className="text-green-300">&quot;ok&quot;</span>,
+{"    "}<span className="text-green-300">&quot;framework&quot;</span>: <span className="text-green-300">&quot;Syntara&quot;</span>,
+{"    "}<span className="text-green-300">&quot;crypto&quot;</span>: <span className="text-green-300">&quot;ML-KEM-1024 + ML-DSA-87&quot;</span>
+{"  "}{`}`}))
 {`}`}</code>
             </pre>
           </motion.div>

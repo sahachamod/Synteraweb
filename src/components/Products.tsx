@@ -7,12 +7,22 @@ const cards = [
   {
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
       </svg>
     ),
-    label: "Architecture",
-    title: "Modular System",
-    desc: "Organize your application into self-contained modules with clear boundaries and dependency injection.",
+    label: "Security",
+    title: "Post-Quantum Crypto",
+    desc: "18 cryptography modes including NIST-standardized ML-KEM-1024, ML-DSA-87, SLH-DSA, AES-256-GCM, and ChaCha20-Poly1305.",
+  },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+      </svg>
+    ),
+    label: "Data",
+    title: "100+ Databases",
+    desc: "9 database categories: Relational, NoSQL, Key-Value, Graph, Time-Series, Search, Cloud-Managed, Embedded, and Legacy.",
   },
   {
     icon: (
@@ -20,9 +30,9 @@ const cards = [
         <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
       </svg>
     ),
-    label: "APIs",
-    title: "REST & GraphQL",
-    desc: "Build type-safe REST APIs and GraphQL endpoints with decorators, validation, and automatic documentation.",
+    label: "Performance",
+    title: "Rust Powered",
+    desc: "Built on Axum with zero-cost abstractions, memory safety without garbage collection, and fearless concurrency.",
   },
   {
     icon: (
@@ -31,19 +41,9 @@ const cards = [
         <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
       </svg>
     ),
-    label: "Scale",
-    title: "Microservices",
-    desc: "Native support for distributed architectures with TCP, Redis, MQTT, gRPC, Kafka, and RabbitMQ transports.",
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </svg>
-    ),
-    label: "Security",
-    title: "Auth & Guards",
-    desc: "Passport integration, JWT, role-based access control, and custom guard strategies out of the box.",
+    label: "DevOps",
+    title: "Infrastructure as Code",
+    desc: "30+ infrastructure modes with auto-generated Docker, Terraform, Ansible, and Kubernetes configurations.",
   },
   {
     icon: (
@@ -52,8 +52,8 @@ const cards = [
       </svg>
     ),
     label: "Developer Experience",
-    title: "TypeScript First",
-    desc: "Full TypeScript support with decorators, generics, and strict type checking for compile-time safety.",
+    title: "Laravel-Inspired DX",
+    desc: "Familiar project structure, 22 code generators, interactive scaffolding, and a powerful CLI with 21 commands.",
   },
 ];
 
@@ -67,11 +67,12 @@ export default function Products() {
               Platform
             </p>
             <h2 className="text-[1.875rem] font-extrabold leading-tight tracking-tight text-navy mb-3">
-              Everything you need to build, connect, and run
+              Everything you need to build, secure, and deploy
             </h2>
             <p className="text-base text-gray-500 leading-relaxed">
-              A complete platform for server-side application development, from
-              framework primitives to deployment infrastructure.
+              A batteries-included Rust web framework with post-quantum
+              cryptography, multi-database ORM, and full infrastructure
+              automation.
             </p>
           </div>
         </AnimateOnScroll>
@@ -89,7 +90,7 @@ export default function Products() {
                 <h3 className="text-[17px] font-bold text-navy mb-2">{card.title}</h3>
                 <p className="text-sm text-gray-500 leading-relaxed mb-4">{card.desc}</p>
                 <Link
-                  href="#"
+                  href="/docs"
                   className="text-[13px] font-semibold text-brand hover:opacity-80 transition"
                 >
                   Learn more →

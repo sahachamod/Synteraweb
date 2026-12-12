@@ -5,19 +5,19 @@ import AnimateOnScroll from "./AnimateOnScroll";
 
 const solutions = [
   {
-    label: "APIs",
-    title: "REST & HTTP Services",
-    desc: "Build production-grade REST APIs with automatic OpenAPI documentation, request validation, and serialization.",
+    label: "Cryptography",
+    title: "Post-Quantum Security",
+    desc: "NIST-standardized ML-KEM-1024 and ML-DSA-87 by default. 18 crypto modes across post-quantum, classical, hybrid, and advanced categories.",
   },
   {
-    label: "Real-time",
-    title: "WebSocket Applications",
-    desc: "Build real-time features with WebSocket gateways, event-driven architecture, and scalable pub/sub patterns.",
+    label: "Data",
+    title: "Multi-Database Architecture",
+    desc: "100+ databases across 9 categories with auto-generated connection strings, driver configs, pool management, and migration tooling.",
   },
   {
-    label: "Enterprise",
-    title: "Distributed Systems",
-    desc: "Microservice architectures with service discovery, circuit breakers, health checks, and distributed tracing.",
+    label: "Infrastructure",
+    title: "Cloud-Native Deployment",
+    desc: "30+ infrastructure modes with auto-generated Docker, Terraform, Ansible, and Kubernetes configs. One command to deploy anywhere.",
   },
 ];
 
@@ -44,7 +44,7 @@ export default function Solutions() {
                 </p>
                 <h3 className="text-[17px] font-bold text-navy mb-2">{s.title}</h3>
                 <p className="text-sm text-gray-500 leading-relaxed mb-4">{s.desc}</p>
-                <Link href="#" className="text-[13px] font-semibold text-brand hover:opacity-80 transition">
+                <Link href="/docs" className="text-[13px] font-semibold text-brand hover:opacity-80 transition">
                   View solution →
                 </Link>
               </div>

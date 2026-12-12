@@ -1,12 +1,12 @@
 import Link from "next/link";
 
 const quickLinks = [
-  { title: "Installation", desc: "Set up Syntera Frame in your environment", href: "/docs/installation", icon: "📦" },
-  { title: "First Project", desc: "Build your first API in under 5 minutes", href: "/docs/first-project", icon: "🚀" },
-  { title: "CLI Reference", desc: "Complete CLI commands and options", href: "/docs/cli", icon: "⌨️" },
-  { title: "Debugging", desc: "Debug and troubleshoot your applications", href: "/docs/debugging", icon: "🔍" },
-  { title: "Features", desc: "Explore all framework capabilities", href: "/docs/features/di", icon: "⚡" },
-  { title: "Deployment", desc: "Ship to production with confidence", href: "/docs/deployment", icon: "☁️" },
+  { title: "Installation", desc: "Install Syntara CLI on Linux, macOS, or Windows", href: "/docs/installation", icon: "📦" },
+  { title: "First Project", desc: "Build your first Rust API in under 5 minutes", href: "/docs/first-project", icon: "🚀" },
+  { title: "CLI Reference", desc: "All 21 commands with every flag and subcommand", href: "/docs/cli", icon: "⌨️" },
+  { title: "Cryptography", desc: "18 crypto modes — post-quantum, classical, hybrid", href: "/docs/features/di", icon: "🔐" },
+  { title: "Database", desc: "100+ databases across 9 categories with auto-config", href: "/docs/features/microservices", icon: "🗄️" },
+  { title: "Deployment", desc: "Docker, Terraform, Ansible, Kubernetes — ship anywhere", href: "/docs/deployment", icon: "☁️" },
 ];
 
 export default function DocsIndex() {
@@ -14,10 +14,11 @@ export default function DocsIndex() {
     <div>
       <div className="mb-10">
         <h1 className="text-3xl font-extrabold text-navy tracking-tight mb-3">
-          Syntera Frame Documentation
+          Syntara Framework Documentation
         </h1>
         <p className="text-lg text-gray-500 leading-relaxed">
-          Everything you need to build efficient, scalable server-side applications with Syntera Frame.
+          A production-grade, security-first full-stack web framework for Rust.
+          100+ databases, 18 crypto modes, 30+ infrastructure modes, and a Laravel-inspired developer experience.
         </p>
       </div>
 
@@ -42,10 +43,10 @@ export default function DocsIndex() {
       <div className="border border-gray-200 rounded-lg p-6 bg-gray-50">
         <h2 className="text-lg font-bold text-navy mb-2">Quick Install</h2>
         <div className="bg-[#0d1117] rounded-md p-4 font-mono text-[13px] text-gray-300 mb-3">
-          <code>$ npm i -g @syntera/cli</code>
+          <code>$ curl -sSf https://raw.githubusercontent.com/sahachamod/Syntera/main/install.sh | sh</code>
         </div>
         <div className="bg-[#0d1117] rounded-md p-4 font-mono text-[13px] text-gray-300">
-          <code>$ syntera new my-app</code>
+          <code>$ syntara new my-app</code>
         </div>
         <p className="text-sm text-gray-500 mt-3">
           Need more options?{" "}

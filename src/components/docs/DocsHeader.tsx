@@ -44,9 +44,7 @@ export default function DocsHeader() {
             Home
           </Link>
           <Link
-            href="https://buymeacoffee.com/sahanchamod"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/buy-coffee"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold rounded-md bg-[#FFDD00] text-[#000000] hover:bg-[#FFDD00]/90 transition"
           >
             ☕ Buy me a coffee

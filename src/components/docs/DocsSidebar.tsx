@@ -17,39 +17,49 @@ const sections = [
     items: [
       { label: "Overview", href: "/docs/cli" },
       { label: "Commands", href: "/docs/cli/commands" },
-      { label: "Configuration", href: "/docs/cli/config" },
       { label: "Generators", href: "/docs/cli/generators" },
+      { label: "Configuration", href: "/docs/cli/config" },
     ],
   },
   {
     title: "Core Concepts",
     items: [
-      { label: "Modules", href: "/docs/modules" },
+      { label: "Routing", href: "/docs/modules" },
       { label: "Controllers", href: "/docs/controllers" },
-      { label: "Providers", href: "/docs/providers" },
+      { label: "Models", href: "/docs/interceptors" },
       { label: "Middleware", href: "/docs/middleware" },
       { label: "Guards", href: "/docs/guards" },
-      { label: "Interceptors", href: "/docs/interceptors" },
+      { label: "Services", href: "/docs/providers" },
     ],
   },
   {
-    title: "Features",
+    title: "Cryptography",
     items: [
-      { label: "Dependency Injection", href: "/docs/features/di" },
-      { label: "GraphQL", href: "/docs/features/graphql" },
-      { label: "WebSockets", href: "/docs/features/websockets" },
-      { label: "Microservices", href: "/docs/features/microservices" },
-      { label: "Authentication", href: "/docs/features/auth" },
-      { label: "Database", href: "/docs/features/database" },
-      { label: "Validation", href: "/docs/features/validation" },
-      { label: "Caching", href: "/docs/features/caching" },
+      { label: "Post-Quantum", href: "/docs/features/di" },
+      { label: "Classical", href: "/docs/features/graphql" },
+      { label: "Hybrid", href: "/docs/features/websockets" },
+    ],
+  },
+  {
+    title: "Database",
+    items: [
+      { label: "ORM", href: "/docs/features/microservices" },
+      { label: "Migrations", href: "/docs/features/auth" },
+      { label: "Query Builder", href: "/docs/features/database" },
+    ],
+  },
+  {
+    title: "Infrastructure",
+    items: [
+      { label: "Docker", href: "/docs/features/validation" },
+      { label: "Terraform", href: "/docs/features/caching" },
     ],
   },
   {
     title: "Advanced",
     items: [
-      { label: "Debugging", href: "/docs/debugging" },
       { label: "Testing", href: "/docs/testing" },
+      { label: "Debugging", href: "/docs/debugging" },
       { label: "Performance", href: "/docs/performance" },
       { label: "Deployment", href: "/docs/deployment" },
     ],
