@@ -15,7 +15,7 @@ const products = [
   {
     group: "Tooling",
     items: [
-      { name: "syntara-cli", desc: "21 commands, 22 generators, 48+ templates" },
+      { name: "syntara-cli", desc: "21 commands, 23 generators, 48+ templates" },
       { name: "syntara-macros", desc: "#[controller], #[model], derive macros" },
     ],
   },

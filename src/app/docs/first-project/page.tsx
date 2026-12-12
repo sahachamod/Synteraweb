@@ -12,17 +12,17 @@ export default function FirstProjectPage() {
       <h2 className="text-xl font-bold text-navy mt-10 mb-4">1. Create the Project</h2>
       <Tabs
         tabs={[
-          { label: "Interactive", content: <CodeBlock code={`$ syntara new todo-api\n\n? Select database: PostgreSQL\n? Select cryptography: ML-KEM-1024 + ML-DSA-87\n? Select infrastructure: Docker Only\n\n✅ Project todo-api created!`} /> },
+          { label: "Interactive", content: <CodeBlock code={`$ syntara new todo-api\n\n✨ Creating new Syntara project: todo-api\n\n? Select database category: Relational (SQL)\n? Select Relational (SQL) database: PostgreSQL [Recommended]\n? Select cryptography category: POST-QUANTUM\n? Select POST-QUANTUM algorithm: ML-KEM-1024 + ML-DSA-87 [Recommended]\n? Select infrastructure category: Containerization\n? Select Containerization mode: Docker Only\n? Select styling category: Utility-First\n? Select Utility-First framework: Tailwind CSS [Recommended]\n\n████████████████████████████████████████ 100%\n\n✅ Project todo-api created successfully!`} /> },
           { label: "Defaults", content: <CodeBlock code="$ syntara new todo-api --defaults" /> },
         ]}
       />
 
       <h2 className="text-xl font-bold text-navy mt-10 mb-4">2. Generate a Resource</h2>
       <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
-        Generate a full CRUD resource — controller, model, migration, service, DTO, and tests:
+        Generate a full CRUD resource — controller, model, service, DTO, migration, and test (6 files):
       </p>
       <CodeBlock
-        code={`$ cd todo-api\n$ syntara generate resource todos --api\n\nCREATE src/app/http/controllers/todos_controller.rs\nCREATE src/app/models/todo.rs\nCREATE src/app/services/todos_service.rs\nCREATE src/app/http/requests/create_todo_dto.rs\nCREATE database/migrations/2024_01_15_create_todos_table.rs\nCREATE src/routes/todos.rs\nCREATE tests/todos_test.rs\nUPDATE src/routes/api.rs`}
+        code={`$ cd todo-api\n$ syntara generate resource todos --api\n\n⚡ Generating resource: Todos\n\nCREATE src/app/http/controllers/todos.rs\nCREATE src/app/models/todos.rs\nCREATE src/app/services/todos.rs\nCREATE src/app/http/requests/todos.rs\nCREATE database/migrations/..._create_todos_table.rs\nCREATE tests/unit/todos.rs\n\n✅ Resource Todos generated successfully!\n\n  → Next steps:\n  1. Add routes in src/routes/api.rs\n  2. Register model in src/app/models/mod.rs\n  3. Run: syntara db migrate`}
       />
 
       <h2 className="text-xl font-bold text-navy mt-10 mb-4">3. Define the Model</h2>

@@ -4,10 +4,12 @@ import Link from "next/link";
 import AnimateOnScroll from "./AnimateOnScroll";
 
 const checkItems = [
-  "Post-quantum cryptography enabled by default",
+  "Post-quantum cryptography enabled by default (18 modes)",
   "Zero-cost abstractions with Rust safety guarantees",
   "100+ database drivers with auto-configuration",
   "Infrastructure-as-code generation (Terraform, Ansible, K8s)",
+  "20 CSS/UI frameworks — Tailwind, Bootstrap, Bulma, Pico, Sass, and more",
+  "24 code generators with full resource scaffolding and frontend generation",
   "Security audits with syntara crypto audit and syntara doctor",
   "MIT licensed — free for commercial and enterprise use",
 ];

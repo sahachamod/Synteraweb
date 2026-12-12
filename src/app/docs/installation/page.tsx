@@ -122,17 +122,17 @@ export default function InstallationPage() {
 
       <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="create-project">Create a New Project</h2>
       <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
-        Use the <code className="px-1.5 py-0.5 bg-gray-100 rounded text-[13px] font-mono text-navy">new</code> command to scaffold a project. It runs an interactive wizard for database, crypto, and infrastructure selection:
+        Use the <code className="px-1.5 py-0.5 bg-gray-100 rounded text-[13px] font-mono text-navy">new</code> command to scaffold a project. It runs an interactive wizard with 4 steps — database, crypto, infrastructure, and CSS framework:
       </p>
       <Tabs
         tabs={[
           {
             label: "Interactive",
-            content: <CodeBlock code={`$ syntara new my-app\n\n✨ Creating new Syntara project: my-app\n\n? Select database category: Relational (SQL)\n? Select database: PostgreSQL [Recommended]\n? Select cryptography: POST-QUANTUM > ML-KEM-1024 + ML-DSA-87\n? Select infrastructure: Full Stack (Docker + Terraform + Ansible)\n\n████████████████████████████████████████ 100%\n\n✅ Project my-app created successfully!\n\n  cd my-app\n  syntara serve`} />,
+            content: <CodeBlock code={`$ syntara new my-app\n\n✨ Creating new Syntara project: my-app\n\n? Select database category: Relational (SQL)\n? Select database: PostgreSQL [Recommended]\n? Select cryptography category: POST-QUANTUM\n? Select POST-QUANTUM algorithm: ML-KEM-1024 + ML-DSA-87 [Recommended]\n? Select infrastructure category: Full Automation\n? Select Full Automation mode: Full Stack (Docker + Terraform + Ansible)\n? Select styling category: Utility-First\n? Select Utility-First framework: Tailwind CSS [Recommended]\n\n████████████████████████████████████████ 100%\n\n✅ Project my-app created successfully!\n\n  Database:       postgres (postgres)\n  Crypto:         pqc-mlkem1024-mldsa87\n  Infrastructure: fullstack\n  CSS Framework:  tailwind`} />,
           },
           {
             label: "Defaults",
-            content: <CodeBlock code={`$ syntara new my-app --defaults\n\n✅ Project my-app created with recommended defaults:\n   Database: PostgreSQL\n   Crypto:   ML-KEM-1024 + ML-DSA-87\n   Infra:    Full Stack`} />,
+            content: <CodeBlock code={`$ syntara new my-app --defaults\n\n✅ Project my-app created with recommended defaults:\n   Database:       PostgreSQL (postgres)\n   Crypto:         pqc-mlkem1024-mldsa87\n   Infrastructure: fullstack\n   CSS Framework:  tailwind`} />,
           },
         ]}
       />

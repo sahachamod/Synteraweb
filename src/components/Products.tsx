@@ -53,7 +53,17 @@ const cards = [
     ),
     label: "Developer Experience",
     title: "Laravel-Inspired DX",
-    desc: "Familiar project structure, 22 code generators, interactive scaffolding, and a powerful CLI with 21 commands.",
+    desc: "Familiar project structure, 24 code generators, interactive scaffolding, and a powerful CLI with 21 commands.",
+  },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" />
+      </svg>
+    ),
+    label: "Frontend",
+    title: "Frontend Generation",
+    desc: "Generate navbar, sidebar, header, footer, signin, and signup pages with 20 CSS framework options — auto-wired auth included.",
   },
 ];
 

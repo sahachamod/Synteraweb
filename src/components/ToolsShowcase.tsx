@@ -37,6 +37,17 @@ const tools = [
     ],
     mockup: "infra",
   },
+  {
+    num: "04",
+    title: "Syntara CLI",
+    desc: "24 code generators, 20 CSS framework options, and full-stack scaffolding with auto-wired authentication.",
+    features: [
+      { label: "Frontend Generation", text: "Generate navbar, sidebar, header, footer, signin, and signup pages with one command." },
+      { label: "20 CSS Frameworks", text: "Tailwind, Bootstrap, Bulma, Pico CSS, Sass, UnoCSS, Foundation, and 13 more — selected during project setup." },
+      { label: "Full Resource Scaffold", text: "syntara g resource creates controller + model + service + DTO + migration + test in one command." },
+    ],
+    mockup: "cli",
+  },
 ];
 
 function CryptoMockup() {
@@ -175,10 +186,47 @@ function InfraMockup() {
   );
 }
 
+function CliMockup() {
+  return (
+    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-gray-100 bg-gray-50">
+        <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
+        <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+        <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
+        <span className="ml-2 text-xs text-gray-400">syntara g resource users</span>
+      </div>
+      <div className="p-5 space-y-2">
+        {[
+          { file: "src/app/http/controllers/users.rs", type: "Controller" },
+          { file: "src/app/models/user.rs", type: "Model" },
+          { file: "src/app/services/users.rs", type: "Service" },
+          { file: "src/app/http/requests/users.rs", type: "DTO" },
+          { file: "database/migrations/..._create_users.rs", type: "Migration" },
+          { file: "tests/unit/users.rs", type: "Test" },
+        ].map((f) => (
+          <div key={f.file} className="flex items-center gap-2 px-3 py-2 rounded-md bg-brand-light text-sm">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="8" fill="#ff6b35" />
+              <path d="M5 8l2.5 2.5L11 6" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="font-mono text-xs text-navy truncate">{f.file}</span>
+            <span className="ml-auto text-[10px] text-gray-400 shrink-0">{f.type}</span>
+          </div>
+        ))}
+        <div className="pt-2 mt-1 border-t border-gray-100">
+          <p className="text-xs text-gray-400">CSS Framework: <span className="text-brand font-semibold">Tailwind CSS</span></p>
+          <p className="text-xs text-gray-400 mt-1">20 options: Tailwind, Bootstrap, Bulma, Pico, Sass, UnoCSS...</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const mockups: Record<string, React.FC> = {
   crypto: CryptoMockup,
   orm: OrmMockup,
   infra: InfraMockup,
+  cli: CliMockup,
 };
 
 export default function ToolsShowcase() {

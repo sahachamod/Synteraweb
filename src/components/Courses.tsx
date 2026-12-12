@@ -7,6 +7,7 @@ const courses = [
   { icon: "🦀", title: "Rust Fundamentals", meta: "Controllers, routes & prelude" },
   { icon: "🔐", title: "Post-Quantum Crypto", meta: "ML-KEM, ML-DSA, hybrid modes" },
   { icon: "🗄", title: "Database Mastery", meta: "100+ databases, ORM & migrations" },
+  { icon: "🎨", title: "Frontend & CSS Frameworks", meta: "20 CSS options, component gen, auth pages" },
   { icon: "☁", title: "DevOps & Infrastructure", meta: "Docker, Terraform, K8s, Ansible" },
 ];
 

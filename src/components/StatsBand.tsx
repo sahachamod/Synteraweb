@@ -7,8 +7,8 @@ const stats = [
   { value: 100, label: "Databases", display: (n: number) => `${n}+` },
   { value: 18, label: "Crypto Modes", display: (n: number) => `${n}` },
   { value: 30, label: "Infra Modes", display: (n: number) => `${n}+` },
-  { value: 22, label: "Generators", display: (n: number) => `${n}` },
-  { value: 5, label: "Crates", display: (n: number) => `${n}` },
+  { value: 23, label: "Generators", display: (n: number) => `${n}` },
+  { value: 20, label: "CSS Frameworks", display: (n: number) => `${n}` },
   { value: 48, label: "Templates", display: (n: number) => `${n}+` },
 ];
 

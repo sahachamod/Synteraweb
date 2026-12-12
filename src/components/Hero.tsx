@@ -33,7 +33,8 @@ export default function Hero() {
             >
               Syntara is a production-grade, security-first full-stack web
               framework for Rust. 100+ databases, 18 crypto modes including
-              post-quantum, 30+ infrastructure modes, and a Laravel-inspired DX.
+              post-quantum, 30+ infrastructure modes, 20 CSS frameworks, and a
+              Laravel-inspired DX with 24 code generators.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
