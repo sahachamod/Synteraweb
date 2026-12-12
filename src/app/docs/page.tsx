@@ -18,7 +18,7 @@ export default function DocsIndex() {
         </h1>
         <p className="text-lg text-gray-500 leading-relaxed">
           A production-grade, security-first full-stack web framework for Rust.
-          100+ databases, 18 crypto modes, 30+ infrastructure modes, and a Laravel-inspired developer experience.
+          100+ databases, 18 crypto modes, 30+ infrastructure modes, and an intuitive developer experience.
         </p>
       </div>
 

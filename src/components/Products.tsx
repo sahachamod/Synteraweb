@@ -52,8 +52,8 @@ const cards = [
       </svg>
     ),
     label: "Developer Experience",
-    title: "Laravel-Inspired DX",
-    desc: "Familiar project structure, 24 code generators, interactive scaffolding, and a powerful CLI with 21 commands.",
+    title: "Intuitive Developer Experience",
+    desc: "Clean project structure, 24 code generators, interactive scaffolding, and a powerful CLI with 21 commands.",
   },
   {
     icon: (

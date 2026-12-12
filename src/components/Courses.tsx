@@ -49,7 +49,7 @@ export default function Courses() {
                 Learn
               </p>
               <h2 className="text-[1.875rem] font-extrabold leading-tight tracking-tight text-navy mb-3">
-                Elegant Rust, Laravel-inspired DX
+                Elegant Rust, Productive DX
               </h2>
               <p className="text-base text-gray-500 leading-relaxed mb-6">
                 Build your application with clean, well-structured Rust code. Master the framework through official documentation and guides.

@@ -23,7 +23,7 @@ const testimonials = [
   },
   {
     quote:
-      "We migrated from Node.js to Syntara and saw 10x throughput improvement. The Laravel-style DX made the transition seamless for our team.",
+      "We migrated from Node.js to Syntara and saw 10x throughput improvement. The intuitive DX and familiar project structure made the transition seamless for our team.",
     name: "Alex Kim",
     role: "CTO, NovaSoft",
   },
