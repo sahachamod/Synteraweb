@@ -3,96 +3,36 @@ import CodeBlock from "@/components/docs/CodeBlock";
 export default function ProvidersPage() {
   return (
     <div>
-      <h1 className="text-3xl font-extrabold text-navy tracking-tight mb-3">Providers</h1>
+      <h1 className="text-3xl font-extrabold text-navy tracking-tight mb-3">Services</h1>
       <p className="text-lg text-gray-500 leading-relaxed mb-8">
-        Providers are the core of Syntera&apos;s dependency injection system. Services, repositories, factories, and helpers are all providers.
+        Services contain business logic and keep controllers thin. Generate them with <code className="px-1.5 py-0.5 bg-gray-100 rounded text-[13px] font-mono">syntara g service</code>.
       </p>
 
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Basic Service</h2>
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Generate a Service</h2>
+      <CodeBlock code={`$ syntara g service users\n\nCREATE src/app/services/users_service.rs`} />
+
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Service Implementation</h2>
       <CodeBlock
-        code={`import { Injectable } from '@syntera/common';
-
-@Injectable()
-export class UsersService {
-  private users: User[] = [];
-
-  create(data: CreateUserDto): User {
-    const user = { id: Date.now().toString(), ...data };
-    this.users.push(user);
-    return user;
-  }
-
-  findAll(): User[] {
-    return this.users;
-  }
-
-  findOne(id: string): User | undefined {
-    return this.users.find(u => u.id === id);
-  }
-}`}
-        filename="users.service.ts"
-        lang="typescript"
+        code={`use crate::app::models::user::User;\nuse crate::app::http::requests::create_user_dto::CreateUserDto;\nuse syntara_core::error::SyntaraError;\n\npub struct UsersService;\n\nimpl UsersService {\n    pub async fn all(db: &Database) -> Result<Vec<User>, SyntaraError> {\n        db.query("SELECT * FROM users ORDER BY created_at DESC")\n            .fetch_all().await\n            .map_err(SyntaraError::database)\n    }\n\n    pub async fn find(db: &Database, id: i32) -> Result<Option<User>, SyntaraError> {\n        db.query("SELECT * FROM users WHERE id = $1")\n            .bind(id)\n            .fetch_optional().await\n            .map_err(SyntaraError::database)\n    }\n\n    pub async fn create(db: &Database, dto: CreateUserDto) -> Result<User, SyntaraError> {\n        db.query(\n            "INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING *"\n        )\n        .bind(&dto.name)\n        .bind(&dto.email)\n        .bind(&hash_password(&dto.password)?)\n        .fetch_one().await\n        .map_err(SyntaraError::database)\n    }\n\n    pub async fn delete(db: &Database, id: i32) -> Result<(), SyntaraError> {\n        db.query("DELETE FROM users WHERE id = $1")\n            .bind(id)\n            .execute().await\n            .map_err(SyntaraError::database)?;\n        Ok(())\n    }\n}`}
+        filename="src/app/services/users_service.rs"
+        lang="rust"
       />
 
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Custom Providers</h2>
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Using Services in Controllers</h2>
       <CodeBlock
-        code={`// Value provider
-{
-  provide: 'API_KEY',
-  useValue: process.env.API_KEY,
-}
-
-// Factory provider
-{
-  provide: 'DATABASE_CONNECTION',
-  useFactory: async (config: ConfigService) => {
-    return createConnection(config.get('DATABASE_URL'));
-  },
-  inject: [ConfigService],
-}
-
-// Class provider
-{
-  provide: LoggerService,
-  useClass: process.env.NODE_ENV === 'production'
-    ? ProductionLogger
-    : DevelopmentLogger,
-}
-
-// Existing provider (alias)
-{
-  provide: 'AliasedService',
-  useExisting: UsersService,
-}`}
-        filename="app.module.ts"
-        lang="typescript"
+        code={`use crate::app::services::users_service::UsersService;\n\npub async fn index(State(state): State<AppState>) -> Result<Json<Vec<User>>, SyntaraError> {\n    let users = UsersService::all(&state.db).await?;\n    Ok(Json(users))\n}\n\npub async fn store(\n    State(state): State<AppState>,\n    Json(dto): Json<CreateUserDto>,\n) -> Result<impl IntoResponse, SyntaraError> {\n    let user = UsersService::create(&state.db, dto).await?;\n    Ok((StatusCode::CREATED, Json(user)))\n}`}
+        filename="src/app/http/controllers/users_controller.rs"
+        lang="rust"
       />
 
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Injection Scopes</h2>
-      <div className="border border-gray-200 rounded-lg overflow-hidden">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="text-left px-4 py-3 font-semibold text-navy">Scope</th>
-              <th className="text-left px-4 py-3 font-semibold text-navy">Lifetime</th>
-            </tr>
-          </thead>
-          <tbody className="text-[13px]">
-            <tr className="border-b border-gray-100"><td className="px-4 py-2.5 font-mono text-brand">DEFAULT</td><td className="px-4 py-2.5 text-gray-500">Singleton — shared across the application</td></tr>
-            <tr className="border-b border-gray-100"><td className="px-4 py-2.5 font-mono text-brand">REQUEST</td><td className="px-4 py-2.5 text-gray-500">New instance per request</td></tr>
-            <tr><td className="px-4 py-2.5 font-mono text-brand">TRANSIENT</td><td className="px-4 py-2.5 text-gray-500">New instance per injection</td></tr>
-          </tbody>
-        </table>
-      </div>
-
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Project Structure</h2>
       <CodeBlock
-        code={`@Injectable({ scope: Scope.REQUEST })
-export class RequestScopedService {
-  constructor(@Inject(REQUEST) private request: Request) {}
-}`}
-        filename="request-scoped.service.ts"
-        lang="typescript"
+        code={`src/app/services/\n├── users_service.rs\n├── auth_service.rs\n├── email_service.rs\n├── payment_service.rs\n└── mod.rs`}
       />
+      <p className="text-[15px] text-gray-500 leading-relaxed mt-4">
+        Each service is a struct with associated methods. Controllers call service methods to execute business logic,
+        keeping HTTP concerns separated from domain logic.
+      </p>
     </div>
   );
 }
