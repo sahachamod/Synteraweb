@@ -5,88 +5,73 @@ export default function PerformancePage() {
     <div>
       <h1 className="text-3xl font-extrabold text-navy tracking-tight mb-3">Performance</h1>
       <p className="text-lg text-gray-500 leading-relaxed mb-8">
-        Optimize your Syntera Frame application for maximum throughput and minimal latency.
+        Syntara is built on Rust and Axum — zero-cost abstractions, no garbage collector, and async I/O. Here&apos;s how to get the most out of it.
       </p>
 
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Use Fastify Instead of Express</h2>
-      <CodeBlock code="$ npm install @syntera/platform-fastify" />
-      <CodeBlock
-        code={`import { SynteraFactory } from '@syntera/core';
-import { FastifyAdapter } from '@syntera/platform-fastify';
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Why Rust is Fast</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Feature</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Benefit</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              { f: "No garbage collector", b: "Predictable latency, no GC pauses" },
+              { f: "Zero-cost abstractions", b: "High-level code compiles to optimal machine code" },
+              { f: "Tokio async runtime", b: "Handle 100K+ concurrent connections" },
+              { f: "Compile-time checks", b: "No null pointer exceptions, no data races" },
+              { f: "Small binary size", b: "~5MB release binaries, fast container startup" },
+              { f: "Memory safety", b: "No buffer overflows, no use-after-free" },
+            ].map((r) => (
+              <tr key={r.f} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-semibold text-navy">{r.f}</td>
+                <td className="px-4 py-2.5 text-gray-500">{r.b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-const app = await SynteraFactory.create(AppModule, new FastifyAdapter());
-await app.listen(3000, '0.0.0.0');`}
-        filename="main.ts"
-        lang="typescript"
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Release Builds</h2>
+      <CodeBlock code={`# Standard release build\n$ syntara build\n\n# With link-time optimization (slower compile, faster binary)\n$ syntara build --lto\n\n# Cross-compile for Linux (from macOS)\n$ syntara build --target x86_64-unknown-linux-musl`} />
+
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Connection Pooling</h2>
+      <CodeBlock
+        code={`# syntara.toml\n[database]\ntype = "postgres"\npool_size = 20          # Max connections\nmin_connections = 5     # Keep alive\nidle_timeout = "300s"   # Drop idle connections\nmax_lifetime = "1800s"  # Recycle connections`}
+        filename="syntara.toml"
+        lang="toml"
       />
 
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">SWC Compiler</h2>
-      <p className="text-[15px] text-gray-500 leading-relaxed mb-4">20x faster builds with the SWC compiler:</p>
-      <CodeBlock code="$ npm install -D @swc/cli @swc/core" />
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Response Compression</h2>
       <CodeBlock
-        code={`// syntera-cli.json
-{
-  "compilerOptions": {
-    "builder": "swc"
-  }
-}`}
-        lang="json"
+        code={`use tower_http::compression::CompressionLayer;\n\nlet app = Router::new()\n    .route("/api/data", get(data_controller::index))\n    .layer(CompressionLayer::new());  // Automatic gzip/brotli`}
+        lang="rust"
       />
 
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Lazy Loading Modules</h2>
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Profiling</h2>
       <CodeBlock
-        code={`import { LazyModuleLoader } from '@syntera/core';
-
-@Injectable()
-export class ReportsService {
-  constructor(private lazyModuleLoader: LazyModuleLoader) {}
-
-  async generateReport() {
-    const { ReportModule } = await import('./report.module');
-    const moduleRef = await this.lazyModuleLoader.load(() => ReportModule);
-    const reportService = moduleRef.get(ReportGeneratorService);
-    return reportService.generate();
-  }
-}`}
-        filename="reports.service.ts"
-        lang="typescript"
-      />
-
-      <h2 className="text-xl font-bold text-navy mt-10 mb-4">Compression & Helmet</h2>
-      <CodeBlock
-        code={`import compression from 'compression';
-import helmet from 'helmet';
-
-const app = await SynteraFactory.create(AppModule);
-app.use(compression());
-app.use(helmet());
-app.enableCors();`}
-        filename="main.ts"
-        lang="typescript"
+        code={`# CPU profiling with flamegraph\n$ cargo install flamegraph\n$ flamegraph -- ./target/release/my-app\n\n# Memory profiling\n$ cargo install cargo-instruments\n$ cargo instruments -t Allocations --release\n\n# Request timing (built into Syntara logging)\nRUST_LOG=debug syntara serve\n# Output: method=GET uri=/api/users status=200 elapsed=1.2ms`}
       />
 
       <h2 className="text-xl font-bold text-navy mt-10 mb-4">Performance Checklist</h2>
-      <div className="bg-gray-50 border border-gray-200 rounded-lg p-5">
-        <ul className="space-y-2 text-[14px] text-gray-600">
-          {[
-            "Use Fastify adapter for 2-3x throughput vs Express",
-            "Enable SWC compiler for faster builds",
-            "Use lazy loading for rarely-used modules",
-            "Enable HTTP compression",
-            "Use caching (Redis) for expensive queries",
-            "Optimize database queries with indexes and pagination",
-            "Use connection pooling for database connections",
-            "Profile with --inspect and Chrome DevTools",
-            "Set appropriate provider scopes (DEFAULT over REQUEST)",
-            "Enable clustering for multi-core utilization",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2">
-              <span className="text-green-500 mt-0.5">&#10003;</span>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="space-y-3 text-[15px] text-gray-500">
+        {[
+          "Use release builds (syntara build) — debug builds are 10-100x slower",
+          "Enable LTO for production (--lto flag)",
+          "Size connection pools to match your database's capacity",
+          "Add database indexes for frequently queried columns",
+          "Use LIMIT/OFFSET for large result sets",
+          "Enable response compression (gzip/brotli)",
+          "Cache expensive computations in Redis",
+          "Profile before optimizing — measure, don't guess",
+        ].map((tip, i) => (
+          <li key={i} className="flex items-start gap-2">
+            <span className="text-green-500 mt-0.5">✓</span>
+            <span>{tip}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
