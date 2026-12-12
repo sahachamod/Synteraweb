@@ -104,9 +104,15 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="flex flex-col md:flex-row items-center justify-between py-5 border-t border-gray-200 gap-3">
+        <div className="flex flex-col md:flex-row items-center justify-between py-5 border-t border-gray-200 gap-4">
           <p className="text-xs text-gray-400">
             © 2024–2026 Syntera Frame. Released under the MIT License.
+          </p>
+          <p className="text-xs text-gray-400">
+            Developed by{" "}
+            <Link href="https://github.com/sahachamod" target="_blank" rel="noopener noreferrer" className="font-semibold text-navy hover:text-brand transition">
+              Sahan Chamod
+            </Link>
           </p>
           <div className="flex gap-5">
             <Link href="#" className="text-xs text-gray-400 hover:text-navy transition">Privacy Policy</Link>

@@ -102,7 +102,7 @@ export default function Header() {
             <Link href="#solutions" className="px-3 py-2 text-sm font-medium text-gray-500 rounded-md hover:text-navy hover:bg-gray-50 transition">
               Solutions
             </Link>
-            <Link href="#docs" className="px-3 py-2 text-sm font-medium text-gray-500 rounded-md hover:text-navy hover:bg-gray-50 transition">
+            <Link href="/docs" className="px-3 py-2 text-sm font-medium text-gray-500 rounded-md hover:text-navy hover:bg-gray-50 transition">
               Documentation
             </Link>
             <Link href="#resources" className="px-3 py-2 text-sm font-medium text-gray-500 rounded-md hover:text-navy hover:bg-gray-50 transition">
@@ -115,7 +115,20 @@ export default function Header() {
 
           {/* Desktop actions */}
           <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <Link href="#" className="text-sm font-medium text-gray-500 hover:text-navy transition">Login</Link>
+            <Link
+              href="https://buymeacoffee.com/sahanchamod"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-semibold rounded-md bg-[#FFDD00] text-[#000000] hover:bg-[#FFDD00]/90 transition"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M5 11h14v2H5z" fill="#000"/>
+                <path d="M7 7c0-1 .5-3 5-3s5 2 5 3v1H7V7z" fill="#000"/>
+                <path d="M6 13l1 7h10l1-7" stroke="#000" strokeWidth="1.5" fill="none"/>
+                <path d="M19 11h2a2 2 0 010 4h-2" stroke="#000" strokeWidth="1.5" fill="none"/>
+              </svg>
+              Buy me a coffee
+            </Link>
             <Link href="#" className="px-4 py-2 text-sm font-semibold rounded-md border border-gray-300 text-navy bg-white hover:bg-gray-50 transition">
               Download
             </Link>
@@ -152,7 +165,14 @@ export default function Header() {
               </Link>
             ))}
             <hr className="border-gray-200 my-2" />
-            <Link href="#" className="text-base font-medium text-gray-500 py-2">Login</Link>
+            <Link
+              href="https://buymeacoffee.com/sahanchamod"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md bg-[#FFDD00] text-[#000000]"
+            >
+              ☕ Buy me a coffee
+            </Link>
             <Link href="#" className="mt-1 text-center px-5 py-2.5 text-sm font-semibold rounded-md bg-brand text-white">
               Get Started
             </Link>

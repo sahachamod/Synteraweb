@@ -50,13 +50,13 @@ export default function Hero() {
               className="flex flex-wrap gap-3"
             >
               <Link
-                href="#docs"
+                href="/docs/installation"
                 className="inline-flex items-center px-6 py-2.5 text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand-hover transition"
               >
                 Get Started →
               </Link>
               <Link
-                href="#docs"
+                href="/docs"
                 className="inline-flex items-center px-6 py-2.5 text-sm font-semibold rounded-md border border-gray-300 text-navy hover:border-navy transition"
               >
                 View Documentation →
