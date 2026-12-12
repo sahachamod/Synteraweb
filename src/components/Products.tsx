@@ -12,7 +12,7 @@ const cards = [
     ),
     label: "Security",
     title: "Post-Quantum Crypto",
-    desc: "18 cryptography modes including NIST-standardized ML-KEM-1024, ML-DSA-87, SLH-DSA, AES-256-GCM, and ChaCha20-Poly1305.",
+    desc: "18 cryptography modes including ML-KEM-1024, ML-DSA-87, SLH-DSA, AES-256-GCM, ChaCha20-Poly1305, and hybrid configurations.",
   },
   {
     icon: (
@@ -53,7 +53,7 @@ const cards = [
     ),
     label: "Developer Experience",
     title: "Intuitive Developer Experience",
-    desc: "Clean project structure, 24 code generators, interactive scaffolding, and a powerful CLI with 21 commands.",
+    desc: "Clean project structure, 23+ CLI commands, interactive scaffolding with auto-generated security keys.",
   },
   {
     icon: (
@@ -62,8 +62,8 @@ const cards = [
       </svg>
     ),
     label: "Frontend",
-    title: "Frontend Generation",
-    desc: "Generate navbar, sidebar, header, footer, signin, and signup pages with 20 CSS framework options — auto-wired auth included.",
+    title: "19 UI Components",
+    desc: "Pre-designed button, input, select, datepicker, file upload, tooltip, badge, spinner, and more — with 15+ CSS framework options.",
   },
 ];
 

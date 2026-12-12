@@ -7,9 +7,9 @@ const stats = [
   { value: 100, label: "Databases", display: (n: number) => `${n}+` },
   { value: 18, label: "Crypto Modes", display: (n: number) => `${n}` },
   { value: 30, label: "Infra Modes", display: (n: number) => `${n}+` },
-  { value: 23, label: "Generators", display: (n: number) => `${n}` },
-  { value: 20, label: "CSS Frameworks", display: (n: number) => `${n}` },
-  { value: 48, label: "Templates", display: (n: number) => `${n}+` },
+  { value: 15, label: "CSS Frameworks", display: (n: number) => `${n}+` },
+  { value: 19, label: "UI Components", display: (n: number) => `${n}` },
+  { value: 23, label: "CLI Commands", display: (n: number) => `${n}+` },
 ];
 
 function Counter({ target, display }: { target: number; display: (n: number) => string }) {

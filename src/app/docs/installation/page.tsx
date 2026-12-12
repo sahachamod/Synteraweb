@@ -102,15 +102,72 @@ export default function InstallationPage() {
           </tr></thead>
           <tbody className="text-[13px]">
             {[
-              ["1", "System build tools — gcc/make (Linux) or Visual Studio Build Tools (Windows)"],
-              ["2", "Rust toolchain — rustc + cargo via rustup"],
-              ["3", "Syntara CLI — pre-built binary or compiled from source"],
-              ["4", "Environment variables — SYNTARA_HOME, SYNTARA_ENV, cargo bin in PATH"],
-              ["5", "Verification — confirms everything works"],
+              ["1/7", "System Dependencies — gcc/make (Linux), Xcode + Homebrew (macOS), VS Build Tools (Windows)"],
+              ["2/7", "Rust Toolchain — installs rustc + cargo via rustup"],
+              ["3/7", "Syntara CLI — pre-built binary or compiled from source"],
+              ["4/7", "Environment Variables — auto-sets PATH, SYNTARA_HOME, SYNTARA_ENV, SYNTARA_CRYPTO_MODE, SYNTARA_DEFAULT_DB"],
+              ["5/7", "Global Configuration — auto-generates ~/.syntara/config.toml, default.env, keys.toml (chmod 600)"],
+              ["6/7", "Activate Environment — sources everything, no restart needed"],
+              ["7/7", "Verification — 8-point check: rustc, cargo, CLI, config, env, keys, SYNTARA_HOME, SYNTARA_ENV"],
             ].map(([s, a]) => (
               <tr key={s} className="border-b border-gray-100 last:border-0">
                 <td className="px-4 py-2.5 font-mono text-brand">{s}</td>
                 <td className="px-4 py-2.5 text-gray-500">{a}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="security-keys">Auto-Generated Security Keys</h2>
+      <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
+        The installer generates <strong>4 cryptographic security keys</strong> automatically:
+      </p>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Key</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Purpose</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              ["APP_KEY", "Application encryption key"],
+              ["JWT_SECRET", "JWT token signing"],
+              ["SESSION_SECRET", "Session encryption"],
+              ["CSRF_SECRET", "CSRF token generation"],
+            ].map(([k, p]) => (
+              <tr key={k} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-mono text-brand">{k}</td>
+                <td className="px-4 py-2.5 text-gray-500">{p}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 className="text-xl font-bold text-navy mt-10 mb-4" id="platform-support">Platform Support</h2>
+      <div className="border border-gray-200 rounded-lg overflow-hidden mb-6">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50 border-b border-gray-200">
+            <th className="text-left px-4 py-3 font-semibold text-navy">Platform</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Package Manager</th>
+            <th className="text-left px-4 py-3 font-semibold text-navy">Architecture</th>
+          </tr></thead>
+          <tbody className="text-[13px]">
+            {[
+              ["Ubuntu / Debian", "apt", "x86_64, aarch64"],
+              ["Fedora / RHEL", "dnf", "x86_64, aarch64"],
+              ["Arch Linux", "pacman", "x86_64, aarch64"],
+              ["CentOS / RHEL", "yum", "x86_64, aarch64"],
+              ["openSUSE", "zypper", "x86_64, aarch64"],
+              ["Alpine Linux", "apk", "x86_64, aarch64"],
+              ["macOS", "Homebrew", "Intel (x86_64), Apple Silicon (arm64)"],
+              ["Windows", "PowerShell", "x86_64"],
+            ].map(([p, m, a]) => (
+              <tr key={p} className="border-b border-gray-100 last:border-0">
+                <td className="px-4 py-2.5 font-semibold text-navy">{p}</td>
+                <td className="px-4 py-2.5 text-gray-500">{m}</td>
+                <td className="px-4 py-2.5 text-gray-400 font-mono text-xs">{a}</td>
               </tr>
             ))}
           </tbody>
@@ -185,7 +242,7 @@ export default function InstallationPage() {
         <h3 className="text-base font-bold text-navy mb-2">Next Steps</h3>
         <ul className="space-y-2 text-sm text-gray-500">
           <li>→ <a href="/docs/first-project" className="text-brand font-semibold hover:underline">Build your first project</a> — create a full CRUD API in Rust</li>
-          <li>→ <a href="/docs/cli" className="text-brand font-semibold hover:underline">CLI Reference</a> — explore all 21 commands</li>
+          <li>→ <a href="/docs/cli" className="text-brand font-semibold hover:underline">CLI Reference</a> — explore all 23+ commands</li>
           <li>→ <a href="/docs/modules" className="text-brand font-semibold hover:underline">Core Concepts</a> — routing, controllers, models, services</li>
         </ul>
       </div>

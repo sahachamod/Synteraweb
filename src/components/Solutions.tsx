@@ -7,7 +7,7 @@ const solutions = [
   {
     label: "Cryptography",
     title: "Post-Quantum Security",
-    desc: "NIST-standardized ML-KEM-1024 and ML-DSA-87 by default. 18 crypto modes across post-quantum, classical, hybrid, and advanced categories.",
+    desc: "18 crypto modes — ML-KEM-1024, ML-DSA-87, SLH-DSA, AES-256-GCM, ChaCha20, Ed25519 — across post-quantum, classical, hybrid, and advanced categories.",
   },
   {
     label: "Data",

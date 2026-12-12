@@ -11,7 +11,7 @@ const commands = [
   { name: "syntara crypto", desc: "Cryptography utilities.", usage: "syntara crypto <subcommand>", options: [{ flag: "benchmark", desc: "Benchmark hashing algorithms" }, { flag: "hash <password> [-a algo]", desc: "Hash a password (argon2, bcrypt, scrypt)" }, { flag: "verify <password> <hash>", desc: "Verify password against hash" }, { flag: "pqc-keygen [-a algo] [-o dir]", desc: "Generate post-quantum keypair (kyber, dilithium)" }, { flag: "encrypt <data>", desc: "Encrypt data with app key" }, { flag: "decrypt <data>", desc: "Decrypt data with app key" }, { flag: "audit", desc: "Audit crypto configuration" }] },
   { name: "syntara key", desc: "Application key management.", usage: "syntara key <subcommand>", options: [{ flag: "generate [--show] [--force]", desc: "Generate application key" }, { flag: "rotate", desc: "Rotate the application key" }, { flag: "jwt [--show] [--force]", desc: "Generate JWT secret" }, { flag: "session [--show] [--force]", desc: "Generate session secret" }, { flag: "csrf [--show] [--force]", desc: "Generate CSRF secret" }, { flag: "all [--force]", desc: "Generate all security keys (alias: setup)" }] },
   { name: "syntara info", desc: "Display framework and system information.", usage: "syntara info", options: [] },
-  { name: "syntara init", desc: "Initialize Syntara in an existing Rust project.", usage: "syntara init [options]", options: [{ flag: "--defaults", desc: "Skip interactive prompts" }] },
+  { name: "syntara init", desc: "Initialize Syntara in an existing project — same full interactive menus as syntara new (100+ databases, 18 crypto modes, 15+ CSS frameworks). Auto-generates all security keys in .env.", usage: "syntara init [options]", options: [{ flag: "--defaults", desc: "Skip interactive prompts, use recommended defaults" }] },
   { name: "syntara clean", desc: "Remove build artifacts and caches.", usage: "syntara clean [options]", options: [{ flag: "--all", desc: "Also remove target/ directory" }] },
   { name: "syntara update", desc: "Check for framework updates.", usage: "syntara update [options]", options: [{ flag: "--check", desc: "Only check, don't update" }] },
   { name: "syntara lint", desc: "Lint project code with clippy.", usage: "syntara lint [options]", options: [{ flag: "--fix", desc: "Automatically fix issues" }] },
@@ -28,7 +28,7 @@ export default function CommandsPage() {
     <div>
       <h1 className="text-3xl font-extrabold text-navy tracking-tight mb-3">CLI Commands</h1>
       <p className="text-lg text-gray-500 leading-relaxed mb-8">
-        Complete reference for all 21 Syntara CLI commands with every flag and subcommand.
+        Complete reference for all 23+ Syntara CLI commands with every flag and subcommand.
       </p>
 
       <h2 className="text-xl font-bold text-navy mt-6 mb-4">Global Options</h2>

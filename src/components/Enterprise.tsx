@@ -4,20 +4,20 @@ import Link from "next/link";
 import AnimateOnScroll from "./AnimateOnScroll";
 
 const checkItems = [
-  "Post-quantum cryptography enabled by default (18 modes)",
+  "Post-quantum cryptography enabled by default (18 modes, 4 categories)",
   "Zero-cost abstractions with Rust safety guarantees",
-  "100+ database drivers with auto-configuration",
-  "Infrastructure-as-code generation (Terraform, Ansible, K8s)",
-  "20 CSS/UI frameworks — Tailwind, Bootstrap, Bulma, Pico, Sass, and more",
-  "24 code generators with full resource scaffolding and frontend generation",
-  "Security audits with syntara crypto audit and syntara doctor",
+  "100+ database drivers across 9 categories with auto-configuration",
+  "30+ infrastructure modes (Docker, Terraform, Ansible, K8s, cloud-native)",
+  "15+ CSS/UI frameworks — Tailwind, Bootstrap, Bulma, Pico, Sass, and more",
+  "19 pre-designed UI components — button, input, datepicker, tooltip, badge, spinner",
+  "Auto-generated security keys (APP_KEY, JWT, session, CSRF) during project setup",
   "MIT licensed — free for commercial and enterprise use",
 ];
 
 const testimonials = [
   {
     quote:
-      "Syntara gave us post-quantum security out of the box. The ML-KEM-1024 integration and auto-generated Terraform configs cut our security infrastructure setup from weeks to hours.",
+      "Syntara gave us post-quantum security out of the box. The ML-KEM-1024 integration, auto-generated security keys, and Terraform configs cut our infrastructure setup from weeks to hours.",
     name: "Jamie Delgado",
     role: "VP of Engineering, TechVault",
   },

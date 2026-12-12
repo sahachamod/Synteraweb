@@ -4,9 +4,9 @@ const quickLinks = [
   { title: "Installation", desc: "Install Syntara CLI on Linux, macOS, or Windows", href: "/docs/installation", icon: "📦" },
   { title: "First Project", desc: "Build your first Rust API in under 5 minutes", href: "/docs/first-project", icon: "🚀" },
   { title: "CLI Reference", desc: "All 21 commands with every flag and subcommand", href: "/docs/cli", icon: "⌨️" },
-  { title: "Cryptography", desc: "18 crypto modes — post-quantum, classical, hybrid", href: "/docs/features/di", icon: "🔐" },
+  { title: "Cryptography", desc: "18 crypto modes — post-quantum, classical, hybrid, advanced", href: "/docs/features/di", icon: "🔐" },
   { title: "Database", desc: "100+ databases across 9 categories with auto-config", href: "/docs/features/microservices", icon: "🗄️" },
-  { title: "Deployment", desc: "Docker, Terraform, Ansible, Kubernetes — ship anywhere", href: "/docs/deployment", icon: "☁️" },
+  { title: "CSS & UI", desc: "15+ CSS frameworks, 19 pre-designed UI components", href: "/docs/features/auth", icon: "🎨" },
 ];
 
 export default function DocsIndex() {
@@ -18,7 +18,7 @@ export default function DocsIndex() {
         </h1>
         <p className="text-lg text-gray-500 leading-relaxed">
           A production-grade, security-first full-stack web framework for Rust.
-          100+ databases, 18 crypto modes, 30+ infrastructure modes, and an intuitive developer experience.
+          100+ databases, 18 crypto modes, 15+ CSS frameworks, 30+ infrastructure modes, 19 UI components, and an intuitive developer experience.
         </p>
       </div>
 
@@ -45,8 +45,11 @@ export default function DocsIndex() {
         <div className="bg-[#0d1117] rounded-md p-4 font-mono text-[13px] text-gray-300 mb-3">
           <code>$ curl -sSf https://raw.githubusercontent.com/sahachamod/Syntera/main/install.sh | sh</code>
         </div>
+        <div className="bg-[#0d1117] rounded-md p-4 font-mono text-[13px] text-gray-300 mb-3">
+          <code>$ syntara new my-app{"\n"}  <span className="text-gray-500"># Interactive: choose DB (100+), crypto (18), CSS (15+), infra (30+)</span></code>
+        </div>
         <div className="bg-[#0d1117] rounded-md p-4 font-mono text-[13px] text-gray-300">
-          <code>$ syntara new my-app</code>
+          <code>$ cd my-app && syntara serve</code>
         </div>
         <p className="text-sm text-gray-500 mt-3">
           Need more options?{" "}

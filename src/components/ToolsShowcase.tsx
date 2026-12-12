@@ -7,11 +7,11 @@ const tools = [
   {
     num: "01",
     title: "Syntara Crypto",
-    desc: "Post-quantum and classical cryptography suite with 18 modes. NIST-standardized algorithms ready for production.",
+    desc: "18 cryptography modes across 4 categories. NIST-standardized post-quantum algorithms ready for production.",
     features: [
-      { label: "Post-Quantum KEM", text: "ML-KEM-1024, ML-KEM-768, ML-KEM-512 for quantum-resistant key encapsulation." },
-      { label: "Digital Signatures", text: "ML-DSA-87, SLH-DSA-SHAKE, Ed25519 for tamper-proof signing and verification." },
-      { label: "Hybrid & Advanced", text: "Combine PQ + classical (ML-KEM + X25519), AES-256-GCM, ChaCha20-Poly1305." },
+      { label: "Post-Quantum (5 modes)", text: "ML-KEM-1024/768/512 for KEM, ML-DSA-87/65/44 for signatures, SLH-DSA-SHAKE." },
+      { label: "Classical (5 modes)", text: "AES-256-GCM + Ed25519, ECDSA P-384, RSA-4096, ChaCha20-Poly1305, X25519." },
+      { label: "Hybrid & Advanced (8 modes)", text: "ML-KEM + X25519 dual KEM, ML-DSA + Ed25519 dual signatures, XChaCha20 extended nonce." },
     ],
     mockup: "crypto",
   },
@@ -40,11 +40,11 @@ const tools = [
   {
     num: "04",
     title: "Syntara CLI",
-    desc: "24 code generators, 20 CSS framework options, and full-stack scaffolding with auto-wired authentication.",
+    desc: "23+ CLI commands, 19 UI components, 15+ CSS frameworks, and full-stack scaffolding with auto-generated security keys.",
     features: [
-      { label: "Frontend Generation", text: "Generate navbar, sidebar, header, footer, signin, and signup pages with one command." },
-      { label: "20 CSS Frameworks", text: "Tailwind, Bootstrap, Bulma, Pico CSS, Sass, UnoCSS, Foundation, and 13 more — selected during project setup." },
-      { label: "Full Resource Scaffold", text: "syntara g resource creates controller + model + service + DTO + migration + test in one command." },
+      { label: "19 UI Components", text: "Button, input, select, datepicker, file upload, tooltip, badge, avatar, spinner, progress, skeleton, and more." },
+      { label: "15+ CSS Frameworks", text: "Tailwind, Bootstrap, Bulma, Pico CSS, Sass, UnoCSS, Semantic UI, Primer CSS — selected during project setup." },
+      { label: "syntara init", text: "Initialize Syntara in existing projects with the same full selection menus as syntara new — DB, crypto, CSS, infra." },
     ],
     mockup: "cli",
   },
@@ -108,7 +108,7 @@ function OrmMockup() {
           {[
             { val: "100+", lbl: "Databases" },
             { val: "9", lbl: "Categories" },
-            { val: "5", lbl: "Drivers" },
+            { val: "48+", lbl: "Templates" },
           ].map((s) => (
             <div key={s.lbl} className="text-center p-3 bg-gray-50 rounded-md">
               <span className="block text-lg font-bold text-brand">{s.val}</span>
@@ -215,7 +215,7 @@ function CliMockup() {
         ))}
         <div className="pt-2 mt-1 border-t border-gray-100">
           <p className="text-xs text-gray-400">CSS Framework: <span className="text-brand font-semibold">Tailwind CSS</span></p>
-          <p className="text-xs text-gray-400 mt-1">20 options: Tailwind, Bootstrap, Bulma, Pico, Sass, UnoCSS...</p>
+          <p className="text-xs text-gray-400 mt-1">15+ options: Tailwind, Bootstrap, Bulma, Pico, Sass, UnoCSS...</p>
         </div>
       </div>
     </div>

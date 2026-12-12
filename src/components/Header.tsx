@@ -8,14 +8,14 @@ const products = [
     group: "Core",
     items: [
       { name: "syntara-core", desc: "Axum HTTP, JWT auth, RBAC, rate limiting" },
-      { name: "syntara-crypto", desc: "ML-KEM, ML-DSA, AES, ChaCha20, Ed25519" },
-      { name: "syntara-orm", desc: "100+ databases, migrations, query builder" },
+      { name: "syntara-crypto", desc: "ML-KEM, ML-DSA, SLH-DSA, AES, ChaCha20, Ed25519" },
+      { name: "syntara-orm", desc: "100+ databases, 9 categories, migrations" },
     ],
   },
   {
     group: "Tooling",
     items: [
-      { name: "syntara-cli", desc: "21 commands, 23 generators, 48+ templates" },
+      { name: "syntara-cli", desc: "23+ commands, 19 UI components, 15+ CSS frameworks" },
       { name: "syntara-macros", desc: "#[controller], #[model], derive macros" },
     ],
   },
@@ -43,7 +43,7 @@ export default function Header() {
     <>
       {/* Announcement */}
       <div className="bg-navy text-white text-center text-[13px] py-2.5 px-4">
-        <span className="opacity-80">Syntara Framework v0.2.0 — Post-quantum crypto with ML-KEM-1024 + ML-DSA-87.</span>
+        <span className="opacity-80">Syntara Framework v0.2.0 — 100+ databases, 18 crypto modes, 15+ CSS frameworks, 19 UI components.</span>
         <Link href="https://github.com/sahachamod/Syntera" target="_blank" rel="noopener noreferrer" className="text-brand font-semibold ml-2 hover:underline">
           View on GitHub →
         </Link>

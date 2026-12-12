@@ -5,10 +5,10 @@ import AnimateOnScroll from "./AnimateOnScroll";
 
 const courses = [
   { icon: "🦀", title: "Rust Fundamentals", meta: "Controllers, routes & prelude" },
-  { icon: "🔐", title: "Post-Quantum Crypto", meta: "ML-KEM, ML-DSA, hybrid modes" },
-  { icon: "🗄", title: "Database Mastery", meta: "100+ databases, ORM & migrations" },
-  { icon: "🎨", title: "Frontend & CSS Frameworks", meta: "20 CSS options, component gen, auth pages" },
-  { icon: "☁", title: "DevOps & Infrastructure", meta: "Docker, Terraform, K8s, Ansible" },
+  { icon: "🔐", title: "Post-Quantum Crypto", meta: "18 modes — ML-KEM, ML-DSA, SLH-DSA, hybrid" },
+  { icon: "🗄", title: "Database Mastery", meta: "100+ databases, 9 categories, ORM & migrations" },
+  { icon: "🎨", title: "CSS & UI Components", meta: "15+ CSS frameworks, 19 UI components" },
+  { icon: "☁", title: "DevOps & Infrastructure", meta: "30+ modes — Docker, Terraform, K8s, Ansible" },
 ];
 
 export default function Courses() {

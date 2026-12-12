@@ -14,7 +14,7 @@ const steps = [
     num: "2",
     title: "Create",
     code: "$ syntara new my-app",
-    desc: "Interactive project scaffolding — choose your database (100+), cryptography mode (18), infrastructure setup (30+), and CSS framework (20). Or use --defaults for recommended config.",
+    desc: "Interactive project scaffolding — choose your database (100+), cryptography mode (18), CSS framework (15+), and infrastructure setup (30+). Or use --defaults for recommended config.",
   },
   {
     num: "3",
